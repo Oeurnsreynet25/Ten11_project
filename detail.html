@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://zandokh.com/image/catalog/logo/ten11icon.jpg" type="image/x-icon">
+    <title>TEN·ELEVEN - Product Detail</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Arial', sans-serif;
+        }
+        
+        /* Custom animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Color circle styling */
+        .color-circle.active {
+            border-color: #000000;
+            border-width: 2px;
+        }
+        
+        /* Color variations */
+        .color-black { background-color: #000000; }
+        .color-white { background-color: #ffffff; border: 1px solid #cccccc; }
+        .color-navy { background-color: #001f3f; }
+        .color-red { background-color: #ff4136; }
+        .color-grey { background-color: #aaaaaa; }
+        .color-blue { background-color: #0074d9; }
+        .color-green { background-color: #2ecc40; }
+        .color-brown { background-color: #8B4513; }
+        .color-beige { background-color: #F5F5DC; }
+        .color-pink { background-color: #FFC0CB; }
+        .color-purple { background-color: #800080; }
+        .color-yellow { background-color: #FFD700; }
+        .color-orange { background-color: #FFA500; }
+        .color-teal { background-color: #008080; }
+        
+        /* Size selection */
+        .size-option.selected {
+            background-color: #000000;
+            color: white;
+            border-color: #000000;
+        }
+        
+        /* Quantity input styling */
+        .quantity-btn:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Product image zoom */
+        .product-image-container {
+            overflow: hidden;
+        }
+        
+        .product-image-container img {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Back button animation */
+        @keyframes slideInLeft {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 0.4s ease-out;
+        }
+        
+        /* Notification animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        /* Loading spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0,0,0,.1);
+            border-radius: 50%;
+            border-top-color: #000;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Modal Animation */
+        .modal-enter {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        
+        .modal-enter-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 300ms, transform 300ms;
+        }
+        
+        /* Cart Item Styling */
+        .cart-item {
+            transition: background-color 0.2s;
+        }
+        
+        .cart-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* Scrollbar Styling */
+        #cartModalContent::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #cartModalContent::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        #cartModalContent::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+        
+        #cartModalContent::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Line clamp for product titles */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Payment method styles */
+        .payment-method {
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-method.selected {
+            border-color: #000000;
+            background-color: #f9f9f9;
+        }
+        
+        /* Telegram button animation */
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088cc, #24a1e1);
+            transition: all 0.3s ease;
+        }
+        
+        .telegram-btn:hover {
+            background: linear-gradient(135deg, #0077b5, #1d8ecd);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);
+        }
+        
+        /* Bank QR code styling */
+        .qr-code-container {
+            max-width: 200px;
+            margin: 0 auto;
+        }
+        
+        .bank-details {
+            background-color: #f8f9fa;
+            border-left: 4px solid #000;
+        }
+        
+        /* Checkout button hover */
+        .checkout-btn:hover {
+            background-color: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Similar items section animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slideUp {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        /* Product card hover effect */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Quick add button animation */
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Similar items badges */
+        .similar-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 12px;
+            z-index: 10;
+        }
+        
+        /* Loading skeleton for similar items */
+        .skeleton-item {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Full Screen Search Overlay */
+        .fullscreen-search {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            z-index: 1000;
+            transform: translateY(-100%);
+            transition: transform 0.4s ease;
+            overflow-y: auto;
+        }
+        
+        .fullscreen-search.active {
+            transform: translateY(0);
+        }
+        
+        .search-header-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Search result item hover */
+        .search-result-item:hover {
+            background-color: #f7fafc;
+        }
+        
+        /* Side menu transition */
+        .side-menu {
+            transition: left 0.4s ease;
+        }
+        
+        /* Overlay transition */
+        .overlay {
+            transition: opacity 0.4s, visibility 0.4s;
+        }
+        
+        /* Dropdown animation */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-slideDown {
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        /* ABA Pay Styling */
+        .aba-pay-header {
+            background: linear-gradient(135deg, #0D47A1, #1976D2);
+            color: white;
+        }
+        
+        .aba-pay-logo {
+            background: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0D47A1;
+        }
+        
+        /* Telegram receipt upload styling */
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: #0088cc;
+            background-color: #f9f9f9;
+        }
+        
+        .upload-area.dragover {
+            border-color: #0088cc;
+            background-color: #e3f2fd;
+        }
+        
+        /* File preview styling */
+        .file-preview {
+            max-width: 200px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Receipt verification animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Customer info form styles */
+        .customer-info-form input,
+        .customer-info-form textarea {
+            transition: all 0.3s ease;
+        }
+        
+        .customer-info-form input:focus,
+        .customer-info-form textarea:focus {
+            border-color: #000000;
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Required field indicator */
+        .required-field::after {
+            content: ' *';
+            color: #dc2626;
+        }
+        
+        /* Form validation styles */
+        input:invalid,
+        textarea:invalid {
+            border-color: #dc2626;
+        }
+
+        /* Hide tax elements */
+        #modalTax {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10 py-3 sm:py-4 md:py-5 bg-white shadow-lg transition-all duration-300">
+        <div class="flex items-center flex-1">
+            <button onclick="goBack()" class="text-gray-900 hover:text-gray-600 text-base sm:text-lg md:text-xl p-1 sm:p-2 transition-colors animate-slideInLeft">
+                <i class="fas fa-arrow-left mr-1 sm:mr-2"></i> <span class="hidden xs:inline">Back</span>
+            </button>
+        </div>
+        
+        <div class="flex-2 text-center">
+            <a href="index.html" class="font-black text-xl sm:text-2xl md:text-3xl tracking-wider text-gray-900 hover:text-gray-700 transition-colors">
+                TEN<span class="text-gray-600">·</span>ELEVEN
+            </a>
+        </div>
+        
+        <div class="flex items-center justify-end flex-1">
+            <div class="flex gap-3 sm:gap-4 md:gap-6">
+                <!-- Search Icon -->
+                <button id="searchIconBtn" class="text-gray-900 hover:text-gray-600 text-base sm:text-lg md:text-xl transition-colors">
+                    <i class="fas fa-search"></i>
+                </button>
+                
+                <!-- Notification Bell -->
+                <a href="#" class="text-gray-900 hover:text-gray-600 text-base sm:text-lg md:text-xl transition-colors">
+                    <i class="far fa-bell"></i>
+                </a>
+                
+                <!-- User Account -->
+                <a href="#" class="text-gray-900 hover:text-gray-600 text-base sm:text-lg md:text-xl transition-colors">
+                    <i class="far fa-user"></i>
+                </a>
+                
+                <!-- Cart -->
+                <a href="#" onclick="openCartModal(); return false;" class="text-gray-900 hover:text-gray-600 text-base sm:text-lg md:text-xl transition-colors relative">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Full Screen Search Overlay -->
+    <div id="fullscreenSearch" class="fullscreen-search">
+        <!-- Search Header -->
+        <div class="search-header-bg text-white px-6 py-8 md:px-12 md:py-12">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold">ស្វែងរកទំនិញ</h2>
+                    <button id="closeSearchBtn" class="text-white hover:text-gray-200 text-3xl transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Search Input -->
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="absolute inset-y-0 left-0 pl-4 md:pl-5 flex items-center pointer-events-none">
+                        <i class="fas fa-search text-gray-400 text-xl md:text-2xl"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInputFull"
+                        class="w-full pl-12 md:pl-16 pr-12 md:pr-16 py-4 md:py-5 text-lg md:text-xl bg-white text-black rounded-lg border-2 border-transparent focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none shadow-xl"
+                        placeholder="តើអ្នកកំពុងស្វែងរកអ្វី? បញ្ចូលពាក្យស្វែងរកនៅទីនេះ..."
+                        autocomplete="off"
+                        autofocus
+                    >
+                    <div class="absolute inset-y-0 right-0 pr-4 md:pr-5 flex items-center">
+                        <button id="clearSearchFull" class="text-gray-400 hover:text-gray-600 transition-colors" style="visibility: hidden;">
+                            <i class="fas fa-times text-lg md:text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Quick Categories -->
+                <div class="mt-8 max-w-4xl mx-auto">
+                    <p class="text-white mb-4 text-lg">ប្រភេទទំនិញរហ័ស</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="quick-category-full px-4 py-2 md:px-6 md:py-3 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full text-sm md:text-base transition-all duration-300 backdrop-blur-sm" data-category="men">
+                            បុរស
+                        </button>
+                        <button class="quick-category-full px-4 py-2 md:px-6 md:py-3 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full text-sm md:text-base transition-all duration-300 backdrop-blur-sm" data-category="women">
+                            ស្ត្រី
+                        </button>
+                        <button class="quick-category-full px-4 py-2 md:px-6 md:py-3 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full text-sm md:text-base transition-all duration-300 backdrop-blur-sm" data-category="shoes">
+                            ស្បែកជើង
+                        </button>
+                        <button class="quick-category-full px-4 py-2 md:px-6 md:py-3 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full text-sm md:text-base transition-all duration-300 backdrop-blur-sm" data-category="accessories">
+                            គ្រឿងបន្លាស់
+                        </button>
+                        <button class="quick-category-full px-4 py-2 md:px-6 md:py-3 bg-white bg-opacity-20 hover:bg-opacity-30 text-white rounded-full text-sm md:text-base transition-all duration-300 backdrop-blur-sm" data-category="sale">
+                            បញ្ចុះតម្លៃ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search Results Content -->
+        <div class="px-6 md:px-12 py-8 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <!-- Recent Searches -->
+                <div id="recentSearchesFull" class="mb-8 hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-900">ការស្វែងរកថ្មីៗ</h3>
+                        <button id="clearRecentSearches" class="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                            លុបចោលទាំងអស់
+                        </button>
+                    </div>
+                    <div id="recentSearchesList" class="flex flex-wrap gap-3">
+                        <!-- Recent searches will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Search Results -->
+                <div id="searchResultsFull" class="mb-8">
+                    <div id="searchResultsHeader" class="hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 id="searchResultsTitle" class="text-xl font-bold text-gray-900">លទ្ធផលសម្រាប់ "<span id="searchQueryText"></span>"</h3>
+                            <div class="flex items-center gap-4">
+                                <span id="resultsCountFull" class="text-gray-600 text-sm">0 ទំនិញ</span>
+                                <select id="sortByFull" class="border border-gray-300 rounded px-3 py-2 text-sm">
+                                    <option value="relevance">តម្រៀបតាមពាក្យគន្លឹះ</option>
+                                    <option value="price-low">តម្លៃទាបទៅខ្ពស់</option>
+                                    <option value="price-high">តម្លៃខ្ពស់ទៅទាប</option>
+                                    <option value="newest">ថ្មីបំផុត</option>
+                                    <option value="popular">ពេញនិយម</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Container -->
+                    <div id="searchResultsContainerFull" class="space-y-4">
+                        <!-- Search results will be loaded here -->
+                    </div>
+                    
+                    <!-- No Results Message -->
+                    <div id="noResultsFull" class="hidden text-center py-12">
+                        <i class="fas fa-search-minus text-gray-300 text-5xl mb-4"></i>
+                        <p class="text-gray-500 text-lg mb-2">ពុំមានលទ្ធផលសម្រាប់ការស្វែងរកនេះទេ</p>
+                        <p class="text-gray-400">សូមសាកល្បងពាក្យស្វែងរកផ្សេងទៀត</p>
+                    </div>
+                    
+                    <!-- Loading Spinner -->
+                    <div id="loadingSpinnerFull" class="hidden text-center py-12">
+                        <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
+                        <p class="text-gray-600">កំពុងស្វែងរកទំនិញ...</p>
+                    </div>
+                </div>
+                
+                <!-- Popular Products -->
+                <div id="popularProducts" class="mt-12">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">ទំនិញពេញនិយម</h3>
+                    <div id="popularProductsGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <!-- Popular products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Product Detail Content -->
+    <main class="pt-20 sm:pt-24 pb-12 sm:pb-16 px-4 md:px-8 lg:px-16 animate-fadeIn">
+        <div id="productDetailContainer" class="max-w-7xl mx-auto">
+            <!-- Product will be loaded here dynamically -->
+            <div class="text-center py-12 sm:py-20">
+                <div class="loading-spinner mx-auto mb-4 sm:mb-6"></div>
+                <p class="text-gray-600 text-base sm:text-lg">កំពុងផ្ទុកព័ត៌មានផលិតផល...</p>
+                <p class="text-gray-500 text-sm mt-2">សូមរង់ចាំមួយភ្លែត</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Similar Items Section -->
+    <section id="similarItems" class="bg-gray-50 py-8 sm:py-12 px-4 md:px-8 lg:px-16 hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-900">សម្រាប់អ្នកផង</h2>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 sm:mt-2">អ្នកក៏អាចចូលចិត្តផលិតផលទាំងនេះដែរ</p>
+                </div>
+                <button onclick="loadMoreSimilarItems()" class="text-gray-900 hover:text-gray-700 font-medium flex items-center self-end sm:self-auto">
+                    មើលបន្ថែម
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            <div id="similarItemsContainer" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Similar items will be loaded here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Cart Modal (with Checkout functionality) -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-2 sm:px-4 pb-20 text-center">
+            <!-- Backdrop -->
+            <div class="fixed inset-0 bg-black opacity-50" onclick="closeCartModal()"></div>
+            
+            <!-- Modal Content -->
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle w-full max-w-xs sm:max-w-sm md:max-w-lg animate-fadeIn">
+                <!-- Header -->
+                <div class="bg-black px-4 sm:px-6 py-3 sm:py-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-base sm:text-lg font-bold text-white">
+                            <i class="fas fa-shopping-bag mr-2"></i>កន្ត្រក់ទិញឥវ៉ាន់របស់អ្នក
+                        </h3>
+                        <button onclick="closeCartModal()" class="text-white hover:text-gray-300 text-lg sm:text-xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Cart Items -->
+                <div id="cartModalContent" class="px-4 sm:px-6 py-3 sm:py-4 max-h-64 sm:max-h-80 md:max-h-96 overflow-y-auto">
+                    <!-- Items will be loaded here -->
+                    <div id="cartEmptyMessage" class="text-center py-6 sm:py-8">
+                        <i class="fas fa-shopping-bag text-3xl sm:text-4xl text-gray-300 mb-3 sm:mb-4"></i>
+                        <p class="text-gray-500 text-sm sm:text-base">កន្ត្រក់ទទេ</p>
+                        <p class="text-gray-400 text-xs sm:text-sm mt-1 sm:mt-2">បន្ថែមផលិតផលទៅកន្ត្រក់របស់អ្នក!</p>
+                    </div>
+                    <div id="cartItemsContainer"></div>
+                </div>
+                
+                <!-- Cart Summary -->
+                <div id="cartSummary" class="border-t border-gray-200 px-4 sm:px-6 py-3 sm:py-4 hidden">
+                    <div class="space-y-1 sm:space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 text-sm sm:text-base">ចំនួនទំនិញសរុប:</span>
+                            <span id="modalTotalItems" class="font-semibold text-sm sm:text-base">0 តម្លៃ</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 text-sm sm:text-base">តម្លៃសរុប:</span>
+                            <span id="modalSubtotal" class="font-semibold text-sm sm:text-base">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600 text-sm sm:text-base">ការដឹកជញ្ជូន:</span>
+                            <span id="modalShipping" class="font-semibold text-sm sm:text-base">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-base sm:text-lg font-bold border-t border-gray-300 pt-2 sm:pt-3 mt-2 sm:mt-3">
+                            <span>តម្លៃត្រូវបង់:</span>
+                            <span id="modalTotalPrice" class="text-red-600">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Buttons -->
+                <div id="cartButtons" class="bg-gray-50 px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row gap-2 sm:gap-3">
+                    <button onclick="continueShopping()" class="flex-1 border border-black text-black py-2 sm:py-3 rounded-lg font-bold text-sm sm:text-base hover:bg-gray-100 transition-colors">
+                        បន្តទិញទៀត
+                    </button>
+                    <button onclick="proceedToCheckout()" class="flex-1 bg-black text-white py-2 sm:py-3 rounded-lg font-bold text-sm sm:text-base hover:bg-gray-800 transition-colors checkout-btn">
+                        បញ្ជាទិញឥឡូវ <span id="checkoutTotal" class="ml-1">$0.00</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 z-[60] hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-2 sm:px-4 pb-20 text-center">
+            <!-- Backdrop -->
+            <div class="fixed inset-0 bg-black opacity-50" onclick="closePaymentModal()"></div>
+            
+            <!-- Modal Content -->
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle w-full max-w-xs sm:max-w-lg md:max-w-2xl animate-fadeIn">
+                <div id="paymentModalContent">
+                    <!-- Payment content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Telegram Receipt Upload Modal -->
+    <div id="telegramReceiptModal" class="fixed inset-0 z-[70] hidden overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-2 sm:px-4 pb-20 text-center">
+            <!-- Backdrop -->
+            <div class="fixed inset-0 bg-black opacity-50" onclick="closeTelegramReceiptModal()"></div>
+            
+            <!-- Modal Content -->
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle w-full max-w-xs sm:max-w-md md:max-w-lg animate-fadeIn">
+                <div id="telegramReceiptContent">
+                    <!-- Telegram receipt content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer bg-gray-50 text-gray-900 border-t border-gray-300 py-8 sm:py-12 px-4 sm:px-6 md:px-8">
+        <div class="footer-container max-w-6xl mx-auto">
+            <div class="free-delivery-banner text-center text-base sm:text-lg md:text-xl font-semibold tracking-wide text-gray-900 mb-8 sm:mb-12 pb-4 sm:pb-6 border-b border-gray-300">
+                <i class="fas fa-shipping-fast mr-2 sm:mr-3"></i>
+                ដឹកជញ្ជូនដោយឥតគិតថ្លៃពេលបញ្ជាទិញលើសពី $40
+            </div>
+            
+            <div class="footer-sections flex flex-wrap justify-between mb-6 sm:mb-8">
+                <div class="footer-column flex-1 min-w-full sm:min-w-[250px] mb-6 sm:mb-8 pr-0 sm:pr-8">
+                    <h3 class="text-sm font-semibold tracking-tight text-gray-900 mb-3 sm:mb-4">កម្មវិធី TEN11</h3>
+                    <div class="app-badges flex flex-col sm:flex-row gap-3 sm:gap-4">
+                        <div class="app-badge ios-badge w-full sm:w-32 h-10 bg-black rounded-lg flex items-center justify-center text-white text-xs font-semibold cursor-pointer hover:bg-gray-800 transition-colors">
+                            <i class="fab fa-apple mr-2"></i>App Store
+                        </div>
+                        <div class="app-badge android-badge w-full sm:w-32 h-10 bg-green-600 rounded-lg flex items-center justify-center text-white text-xs font-semibold cursor-pointer hover:bg-green-700 transition-colors">
+                            <i class="fab fa-android mr-2"></i>Google Play
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column flex-1 min-w-full sm:min-w-[250px] mb-6 sm:mb-8 pr-0 sm:pr-8">
+                    <h3 class="text-sm font-semibold tracking-tight text-gray-900 mb-3 sm:mb-4">ទំនាក់ទំនង</h3>
+                    <ul class="list-none">
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors"><i class="fas fa-phone-alt mr-2 sm:mr-3"></i>012 345 678</a></li>
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors"><i class="fas fa-envelope mr-2 sm:mr-3"></i>info@teneleven.com</a></li>
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors"><i class="fas fa-map-marker-alt mr-2 sm:mr-3"></i>ភ្នំពេញ, កម្ពុជា</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column flex-1 min-w-full sm:min-w-[250px] mb-6 sm:mb-8 pr-0 sm:pr-8">
+                    <h3 class="text-sm font-semibold tracking-tight text-gray-900 mb-3 sm:mb-4">សេវាកម្មអតិថិជន</h3>
+                    <ul class="list-none">
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors"><i class="fas fa-shopping-cart mr-2 sm:mr-3"></i>View Cart</a></li>
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors">គោលការណ៍ប្តូរទំនិញ</a></li>
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors">គោលការណ៍ភាពឯកជន</a></li>
+                        <li class="mb-1 sm:mb-2"><a href="#" class="text-gray-600 hover:text-gray-900 hover:underline text-xs sm:text-sm tracking-tight no-underline transition-colors">សំណួរដែលសួរញឹកញាប់</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-gray-300 text-center text-xs sm:text-sm text-gray-600">
+                <p>ធ្វើឡើងដោយ <a href="index.html" class="text-gray-900 hover:underline no-underline font-semibold">TEN·ELEVEN</a> © 2025. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        let cartItems = JSON.parse(localStorage.getItem('ten11Cart')) || [];
+        let currentProduct = null;
+        let selectedColor = '';
+        let selectedSize = '';
+        let quantity = 1;
+        let selectedPaymentMethod = '';
+        let allProductsData = [];
+        let similarItemsCache = [];
+        let recentSearches = JSON.parse(localStorage.getItem('ten11RecentSearches')) || [];
+        let uploadedReceiptFile = null;
+        let currentOrderNumber = '';
+        let customerInfo = {
+            name: '',
+            email: '',
+            phone: '',
+            address: ''
+        };
+
+        // ========== INITIALIZATION ==========
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = parseInt(urlParams.get('id')) || 1;
+        
+        // Update cart count on load
+        updateCartCount();
+        
+        // Load product detail
+        loadProductDetail();
+
+        // ========== FULLSCREEN SEARCH FUNCTIONS ==========
+        const searchIconBtn = document.getElementById('searchIconBtn');
+        const fullscreenSearch = document.getElementById('fullscreenSearch');
+        const closeSearchBtn = document.getElementById('closeSearchBtn');
+        const searchInputFull = document.getElementById('searchInputFull');
+        const clearSearchFull = document.getElementById('clearSearchFull');
+        const quickCategoriesFull = document.querySelectorAll('.quick-category-full');
+        const recentSearchesFull = document.getElementById('recentSearchesFull');
+        const recentSearchesList = document.getElementById('recentSearchesList');
+        const clearRecentSearchesBtn = document.getElementById('clearRecentSearches');
+        const searchResultsFull = document.getElementById('searchResultsFull');
+        const searchResultsHeader = document.getElementById('searchResultsHeader');
+        const searchQueryText = document.getElementById('searchQueryText');
+        const resultsCountFull = document.getElementById('resultsCountFull');
+        const sortByFull = document.getElementById('sortByFull');
+        const searchResultsContainerFull = document.getElementById('searchResultsContainerFull');
+        const noResultsFull = document.getElementById('noResultsFull');
+        const loadingSpinnerFull = document.getElementById('loadingSpinnerFull');
+        const popularProducts = document.getElementById('popularProducts');
+        const popularProductsGrid = document.getElementById('popularProductsGrid');
+
+        // ========== EVENT LISTENERS INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize search functionality
+            initializeSearch();
+            
+            // Initialize navbar scroll effect
+            initializeNavbarScroll();
+        });
+
+        // ========== PRODUCT FUNCTIONS ==========
+        // Fetch product data
+        async function loadProductDetail() {
+            try {
+                // Load all products
+                allProductsData = await fetchSampleProducts();
+                currentProduct = allProductsData.find(p => p.id === productId);
+                
+                if (currentProduct) {
+                    displayProductDetail(currentProduct);
+                    // Find and display similar items
+                    const similarItems = findSimilarItems(allProductsData, currentProduct);
+                    similarItemsCache = similarItems;
+                    displaySimilarItems(similarItems);
+                } else {
+                    showError('រកមិនឃើញផលិតផលនេះទេ។');
+                }
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showError('មានបញ្ហាក្នុងការផ្ទុកព័ត៌មានផលិតផល។');
+            }
+        }
+        
+        // Fetch sample products
+        async function fetchSampleProducts() {
+            return [
+                {
+                    "id": 1,
+                    "title": "Cropped Fitted T-Shirts",
+                    "slug": "cropped-fitted-t-shirts",
+                    "category": "T-Shirts",
+                    "subcategory": "Cropped",
+                    "price": 8.47,
+                    "originalPrice": 10.59,
+                    "discount": 20,
+                    "colors": ["Black", "White", "Green"],
+                    "sizes": ["XS", "S", "M", "L", "XL"],
+                    "sku": "22225081726",
+                    "description": "Cropped tops featuring short sleeves with front rhine stone detail and round neck. Perfect for casual outings or layered looks. Made from 100% soft cotton for maximum comfort.",
+                    "modelInfo": "Model is 161 cm tall / 43 kg weight and is wearing size XS.",
+                    "images": [
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081726/VSAL0519-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081726/VSAL0517-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081726/VSAL0522-Edit.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081726/VSAL0519-Edit-cr-450x672.jpg",
+                        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081726/VSAL0517-Edit-cr-450x672.jpg",
+                        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081726/VSAL0522-Edit-cr-450x672.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.5,
+                    "reviews": 128,
+                    "tags": ["cropped", "fitted", "casual", "summer", "women"],
+                    "features": ["100% Cotton", "Machine Washable", "Short Sleeves", "Round Neck", "Front Rhine Stone Detail"],
+                    "material": "100% Soft Cotton",
+                    "care": "Machine wash cold, tumble dry low"
+                },
+                {
+                    "id": 2,
+                    "title": "Laced Mini Dress",
+                    "slug": "laced-mini-dress",
+                    "category": "Dresses",
+                    "subcategory": "Mini",
+                    "price": 18.35,
+                    "originalPrice": 21.59,
+                    "discount": 15,
+                    "colors": ["Red", "Black", "Green"],
+                    "sizes": ["XS", "S", "M", "L"],
+                    "sku": "22225081831",
+                    "description": "Elegant laced mini dress perfect for evening occasions. Features delicate lace details and a flattering silhouette.",
+                    "modelInfo": "Model is 168 cm tall / 55 kg weight and is wearing size S.",
+                    "images": [
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081831/VSAL0619-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081831/TAKK7906.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081831/VSAL0604-Edit.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081831/VSAL0619-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081831/TAKK7906.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/22225081831/VSAL0604-Edit.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.7,
+                    "reviews": 89,
+                    "tags": ["dress", "laced", "evening", "party", "women"],
+                    "features": ["Lace Details", "Mini Length", "Elegant Design", "Comfortable Fit"],
+                    "material": "Polyester Blend",
+                    "care": "Hand wash recommended"
+                },
+                {
+                    "id": 3,
+                    "title": "Unisex Fitted Graphic T-Shirt",
+                    "slug": "unisex-fitted-graphic-t-shirt",
+                    "category": "T-Shirts",
+                    "subcategory": "Graphic",
+                    "price": 11.96,
+                    "originalPrice": 14.95,
+                    "discount": 20,
+                    "colors": ["Grey", "White", "Black"],
+                    "sizes": ["S", "M", "L", "XL", "XXL"],
+                    "sku": "21225081471",
+                    "description": "Modern graphic t-shirt with unique design elements. Perfect for casual everyday wear.",
+                    "modelInfo": "Model is 175 cm tall / 70 kg weight and is wearing size M.",
+                    "images": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081471/VSAL0791-Edit-cr-450x672.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081471/VSAL0812-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081471/ZD__0166.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081471/VSAL0791-Edit-cr-450x672.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081471/VSAL0812-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081471/ZD__0166.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.3,
+                    "reviews": 156,
+                    "tags": ["unisex", "graphic", "casual", "streetwear", "men", "women"],
+                    "features": ["Graphic Print", "Unisex Fit", "Cotton Blend", "Short Sleeves"],
+                    "material": "100% Cotton",
+                    "care": "Machine wash cold, tumble dry low"
+                },
+                {
+                    "id": 4,
+                    "title": "Loose Fitted Shirt",
+                    "slug": "loose-fitted-shirt",
+                    "category": "Shirts",
+                    "subcategory": "Loose Fit",
+                    "price": 18.66,
+                    "originalPrice": 21.95,
+                    "discount": 15,
+                    "colors": ["Blue", "White", "Black"],
+                    "sizes": ["XS", "S", "M", "L", "XL"],
+                    "sku": "21225081468",
+                    "description": "Comfortable loose fitted shirt perfect for casual occasions. Features a relaxed fit and classic design.",
+                    "modelInfo": "Model is 178 cm tall / 72 kg weight and is wearing size L.",
+                    "images": [
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081468/VSAL0303-Edit.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081468/VSAL0309-Edit.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0307-Edit-cr-450x672.jpg",
+                        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0303-Edit-cr-450x672.jpg",
+                        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0309-Edit-cr-450x672.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.6,
+                    "reviews": 92,
+                    "tags": ["shirt", "loose", "casual", "comfort", "men"],
+                    "features": ["Loose Fit", "Button Front", "Long Sleeves", "Casual Style"],
+                    "material": "Cotton Blend",
+                    "care": "Machine wash warm"
+                },
+                {
+                    "id": 5,
+                    "title": "Regular T-Shirts With Printed",
+                    "slug": "regular-t-shirts-with-printed",
+                    "category": "T-Shirts",
+                    "subcategory": "Printed",
+                    "price": 6.78,
+                    "originalPrice": 16.95,
+                    "discount": 60,
+                    "colors": ["Black", "White", "Green"],
+                    "sizes": ["S", "M", "L", "XL"],
+                    "sku": "21225031233",
+                    "description": "Regular fit t-shirts with stylish printed designs. Great for everyday casual wear.",
+                    "modelInfo": "Model is 172 cm tall / 65 kg weight and is wearing size M.",
+                    "images": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-06/21225031233/ZANDO230620259096-cr-450x672.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-06/21225031233/ZANDO230620259096-cr-450x672.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.2,
+                    "reviews": 203,
+                    "tags": ["printed", "regular", "casual", "men"],
+                    "features": ["Printed Design", "Regular Fit", "100% Cotton", "Short Sleeves"],
+                    "material": "100% Cotton",
+                    "care": "Machine wash cold"
+                },
+                {
+                    "id": 6,
+                    "title": "Straight Leg Trousers",
+                    "slug": "straight-leg-trousers",
+                    "category": "Pants",
+                    "subcategory": "Straight",
+                    "price": 8.64,
+                    "originalPrice": 21.59,
+                    "discount": 60,
+                    "colors": ["Red", "Black", "Green"],
+                    "sizes": ["S", "M", "L", "XL", "XXL"],
+                    "sku": "21225051309",
+                    "description": "Classic straight leg trousers with comfortable fit and modern style.",
+                    "modelInfo": "Model is 180 cm tall / 75 kg weight and is wearing size L.",
+                    "images": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-07/21225051309/ZD__9978-cr-450x672.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-07/21225051309/ZD__9978-cr-450x672.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.4,
+                    "reviews": 156,
+                    "tags": ["trousers", "straight", "pants", "men"],
+                    "features": ["Straight Leg", "Comfortable Fit", "Modern Style", "Elastic Waist"],
+                    "material": "Cotton Blend",
+                    "care": "Machine wash warm"
+                },
+                {
+                    "id": 7,
+                    "title": "Midi Skirt",
+                    "slug": "midi-skirt",
+                    "category": "Skirts",
+                    "subcategory": "Midi",
+                    "price": 9.47,
+                    "originalPrice": 18.95,
+                    "discount": 50,
+                    "colors": ["Grey", "Black", "White"],
+                    "sizes": ["XS", "S", "M", "L"],
+                    "sku": "22225061570",
+                    "description": "Elegant midi skirt perfect for both casual and formal occasions.",
+                    "modelInfo": "Model is 165 cm tall / 50 kg weight and is wearing size S.",
+                    "images": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-08/22225061570/ZANDO14.08.20256847-cr-450x672.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/products/2025-08/22225061570/ZANDO14.08.20256847-cr-450x672.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.5,
+                    "reviews": 89,
+                    "tags": ["skirt", "midi", "elegant", "women"],
+                    "features": ["Midi Length", "Flattering Fit", "Comfortable Material", "Versatile Style"],
+                    "material": "Polyester Blend",
+                    "care": "Hand wash recommended"
+                },
+                {
+                    "id": 8,
+                    "title": "Relaxed Bow Shirt",
+                    "slug": "relaxed-bow-shirt",
+                    "category": "Shirts",
+                    "subcategory": "Relaxed",
+                    "price": 9.29,
+                    "originalPrice": 18.59,
+                    "discount": 50,
+                    "colors": ["Blue", "White", "Black"],
+                    "sizes": ["XS", "S", "M", "L"],
+                    "sku": "22225061571",
+                    "description": "Relaxed fit shirt with stylish bow detail. Perfect for a feminine and elegant look.",
+                    "modelInfo": "Model is 170 cm tall / 58 kg weight and is wearing size M.",
+                    "images": [
+                        "https://zandokh.com/image/cache/catalog/ZD__9470-cr-450x672.jpg"
+                    ],
+                    "thumbnails": [
+                        "https://zandokh.com/image/cache/catalog/ZD__9470-cr-450x672.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.6,
+                    "reviews": 112,
+                    "tags": ["shirt", "bow", "feminine", "relaxed", "women"],
+                    "features": ["Bow Detail", "Relaxed Fit", "Feminine Design", "Comfortable Material"],
+                    "material": "Cotton Blend",
+                    "care": "Machine wash cold"
+                },
+                {
+                    "id" : 9,
+                    "title" : "Baggy Wide Leg Jean",
+                    "slug" : "baggy-wide-leg-jean",
+                    "category" : "Jeans",
+                    "price" : 17.81,
+                    "originalPrice" : 20.95,
+                    "discount" : 50,
+                    "colors" : ["Blue", "Black", "Grey"],
+                    "sizes" : ["XS", "S", "M", "L"],
+                    "sku" : "22225061572",
+                    "description" : "Baggy wide leg jeans with a relaxed fit and comfortable stretch.",
+                    "modelInfo" : "Model is 175 cm tall / 68 kg weight and is wearing size M.",
+                    "images" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0140.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0145.jpg"
+                    ],
+                    "thumbnails" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0140.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0145.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.3,
+                    "reviews": 94,
+                    "tags": ["jeans", "baggy", "wide leg"],
+                    "features": ["Baggy Fit", "Wide Leg Design", "Comfortable Stretch", "Versatile Style"],
+                    "material": ["Cotton Blend"],
+                    "care": ["Machine wash cold"]
+                },
+                {
+                    "id" : 10,
+                    "title" : "Regular Fitted T-Shirt",
+                    "slug" : "regular-fitted-t-shirt",
+                    "category" : "T-Shirts",
+                    "price" : 7.17,
+                    "originalPrice" : 14.35,
+                    "discount" : 50,
+                    "colors" : ["White", "Black", "Grey"],
+                    "sizes" : ["S", "M", "L", "XL"],
+                    "sku" : "22225061573",
+                    "description" : "Classic regular fitted t-shirt made from soft and breathable fabric.",
+                    "modelInfo" : "Model is 180 cm tall / 75 kg weight and is wearing size L.",
+                    "images" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1405.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1403.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1444.jpg"
+                    ],
+                    "thumbnails" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1405.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1403.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1444.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.4,
+                    "reviews": 178,
+                    "tags": ["t-shirt", "regular", "classic"],
+                    "features": ["Regular Fit", "Soft Fabric", "Breathable Material", "Classic Design"],
+                    "material": ["100% Cotton"],
+                    "care": ["Machine wash cold"]
+                
+                },
+                {
+                    "id" : 11,
+                    "title" : "Wide Leg Denim Jean",
+                    "slug" : "wide-leg-denim-jean",
+                    "category" : "Jeans",
+                    "price" : 20.59,
+                    "originalPrice" : 35.99,
+                    "discount" : 43,
+                    "colors" : ["Blue", "Black", "Grey"],
+                    "sizes" : ["XS", "S", "M", "L"],
+                    "sku" : "22225061574",
+                    "description" : "Wide leg denim jeans with a relaxed fit and comfortable stretch.",
+                    "modelInfo" : "Model is 175 cm tall / 68 kg weight and is wearing size M.",
+                    "images" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5901.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5903.jpg"
+                    ],
+                    "thumbnails" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5901.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5903.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.7,
+                    "reviews": 89,
+                    "tags": ["jeans", "wide leg", "denim"],
+                    "features": ["Wide Leg Design", "Comfortable Stretch", "Versatile Style"],
+                    "material": ["Denim"],
+                    "care": ["Machine wash cold"]
+                },
+                {
+                    "id" : 12,
+                    "title" : "Beggy Denim Jeans",
+                    "slug" : "beggy-denim-jeans",
+                    "category" : "Jeans",
+                    "price" : 19.79,
+                    "originalPrice" : 32.99,
+                    "discount" : 40,
+                    "colors" : ["Blue", "Black", "Grey"],
+                    "sizes" : ["XS", "S", "M", "L"],
+                    "sku" : "22225061575",
+                    "description" : "Beggy denim jeans with a relaxed fit and comfortable stretch.",
+                    "modelInfo" : "Model is 175 cm tall / 68 kg weight and is wearing size M.",
+                    "images" : [
+                        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8969.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8962.jpg"
+                    ],
+                    "thumbnails" : [
+                        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8969.jpg",
+                        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8962.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.6,
+                    "reviews": 78,
+                    "tags": ["jeans", "beggy", "denim"],
+                    "features": ["Beggy Fit", "Comfortable Stretch", "Versatile Style"],
+                    "material": ["Denim"],
+                    "care": ["Machine wash cold"]
+                },
+                {
+                    "id" : 13,
+                    "title" : "Regular Stripe T-Shirt",
+                    "slug" : "regular-stripe-t-shirt",
+                    "category" : "T-Shirts",
+                    "price" : 5.00,
+                    "originalPrice" : 10.00,
+                    "discount" : 50,
+                    "colors" : ["ខៀវ", "ស", "ខ្មៅ"],
+                    "sizes" : ["S", "M", "L", "XL"],
+                    "sku" : "22225061576",
+                    "description" : "អាវយឺតបុរសដែលមានការច្នៃប្រឌិតខ្ពស់ សម្រាប់ពាក់ប្រចាំថ្ងៃ។",
+                    "modelInfo" : "ម៉ូដែលមានកម្ពស់ ១៨០ សង់ទីម៉ែត្រ / ទម្ងន់ ៧៥ គីឡូក្រាម ហើយពាក់ទំហំ L។",
+                    "images" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081480/ZD__0219.jpg"
+                    ],
+                    "thumbnails" : [
+                        "https://zandokh.com/image/catalog/products/2025-12/21225081480/ZD__0219.jpg"
+                    ],
+                    "inStock": true,
+                    "rating": 4.3,
+                    "reviews": 45,
+                    "tags": ["t-shirt", "regular", "classic"],
+                    "features": ["Regular Fit", "Soft Fabric", "Breathable Material", "Classic Design"],
+                    "material": ["100% Cotton"],
+                    "care": ["Machine wash cold"]
+                }
+            ];
+        }
+        
+        // Display product detail - IMPROVED RESPONSIVENESS
+        function displayProductDetail(product) {
+            const container = document.getElementById('productDetailContainer');
+            
+            // Set default selections
+            selectedColor = product.colors[0] || '';
+            selectedSize = product.sizes[0] || '';
+            
+            container.innerHTML = `
+                <div class="product-detail-grid grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
+                    <!-- Product Images -->
+                    <div class="product-images">
+                        <div class="main-image-container product-image-container h-64 sm:h-80 md:h-96 lg:h-[500px] xl:h-[600px] bg-gray-100 rounded-lg sm:rounded-xl overflow-hidden mb-4 sm:mb-6">
+                            <img id="mainProductImage" src="${product.images[0]}" alt="${product.title}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="thumbnail-container flex gap-2 sm:gap-3 md:gap-4 overflow-x-auto py-2 sm:py-3 md:py-4">
+                            ${product.images.map((img, index) => `
+                                <div class="thumbnail flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-white rounded-lg sm:rounded-lg border ${index === 0 ? 'border-2 border-black' : 'border border-gray-300'} cursor-pointer overflow-hidden" 
+                                     data-image="${img}" onclick="changeMainImage('${img}', this)">
+                                    <img src="${img}" alt="Thumbnail ${index + 1}" class="w-full h-full object-cover">
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Product Information -->
+                    <div class="product-info">
+                        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">${product.title}</h1>
+                        
+                        <div class="rating flex items-center mb-4 sm:mb-6">
+                            <div class="stars flex text-yellow-400 mr-2 sm:mr-3 text-sm sm:text-base">
+                                ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                            </div>
+                            <span class="text-gray-600 text-xs sm:text-sm">${product.rating} (${product.reviews} reviews)</span>
+                        </div>
+                        
+                        <!-- Price -->
+                        <div class="price-section mb-6 sm:mb-8">
+                            <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-1 sm:mb-2">
+                                <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">$${product.price.toFixed(2)}</span>
+                                ${product.originalPrice ? `
+                                    <span class="text-lg sm:text-xl md:text-2xl text-gray-500 line-through">$${product.originalPrice.toFixed(2)}</span>
+                                    <span class="bg-red-500 text-white font-bold text-xs sm:text-sm px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">-${product.discount}%</span>
+                                ` : ''}
+                            </div>
+                            <p class="text-green-600 text-xs sm:text-sm font-medium">
+                                <i class="fas fa-check-circle mr-1 sm:mr-2"></i>
+                                ${product.inStock ? 'មានស្តុក' : 'អស់ស្តុក'}
+                            </p>
+                        </div>
+                        
+                        <!-- Colors -->
+                        <div class="colors-section mb-6 sm:mb-8">
+                            <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">${product.colors.length} ពណ៌មាន</h3>
+                            <div class="color-options flex gap-2 sm:gap-3 md:gap-4">
+                                ${product.colors.map((color, index) => `
+                                    <div class="color-circle w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full border ${index === 0 ? 'active border-2 border-black' : 'border border-gray-300'} cursor-pointer color-${color.toLowerCase()}" 
+                                         title="${color}" onclick="selectColor('${color}', this)">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Sizes -->
+                        <div class="sizes-section mb-6 sm:mb-8">
+                            <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">ទំហំ</h3>
+                            <div class="size-options grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-3">
+                                ${product.sizes.map((size, index) => `
+                                    <div class="size-option border border-gray-300 rounded-lg text-center py-2 sm:py-3 cursor-pointer font-medium text-sm sm:text-base hover:bg-gray-50 ${index === 0 ? 'selected' : ''}" 
+                                         onclick="selectSize('${size}', this)">
+                                        ${size}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            ${product.modelInfo ? `
+                                <p class="text-gray-600 text-xs sm:text-sm mt-2 sm:mt-4">
+                                    <i class="fas fa-info-circle mr-1 sm:mr-2"></i>
+                                    ${product.modelInfo}
+                                </p>
+                            ` : ''}
+                        </div>
+                        
+                        <!-- Quantity -->
+                        <div class="quantity-section mb-6 sm:mb-8">
+                            <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">បរិមាណ</h3>
+                            <div class="quantity-controls flex items-center w-36 sm:w-40">
+                                <button onclick="changeQuantity(-1)" class="quantity-btn w-10 h-10 sm:w-12 sm:h-12 border border-gray-300 rounded-l-lg flex items-center justify-center text-lg sm:text-xl hover:bg-gray-100">
+                                    -
+                                </button>
+                                <input type="text" id="quantityInput" value="1" class="w-14 h-10 sm:w-16 sm:h-12 border-t border-b border-gray-300 text-center text-base sm:text-lg font-semibold" readonly>
+                                <button onclick="changeQuantity(1)" class="quantity-btn w-10 h-10 sm:w-12 sm:h-12 border border-gray-300 rounded-r-lg flex items-center justify-center text-lg sm:text-xl hover:bg-gray-100">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="action-buttons flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
+                            <button onclick="addToCart()" class="flex-1 bg-black text-white py-3 sm:py-4 rounded-lg font-bold text-sm sm:text-base hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 sm:gap-3">
+                                <i class="fas fa-shopping-bag"></i>
+                                បន្ថែមទៅកន្ត្រក់
+                            </button>
+                            <button onclick="buyNow()" class="flex-1 border border-black text-black py-3 sm:py-4 rounded-lg font-bold text-sm sm:text-base hover:bg-gray-50 transition-colors flex items-center justify-center gap-2 sm:gap-3">
+                                <i class="fas fa-bolt"></i>
+                                ទិញឥឡូវ
+                            </button>
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div class="product-details space-y-4 sm:space-y-6">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-2 sm:mb-3">ព័ត៌មានលម្អិតអំពីផលិតផល</h3>
+                                <p class="text-gray-600 text-sm sm:text-base">${product.description}</p>
+                            </div>
+                            
+                            ${product.features && product.features.length > 0 ? `
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-2 sm:mb-3">លក្ខណៈពិសេស</h3>
+                                    <ul class="list-disc pl-5 sm:pl-6 text-gray-600 text-sm sm:text-base space-y-1 sm:space-y-2">
+                                        ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                            
+                            ${product.material ? `
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-2 sm:mb-3">សម្ភារៈ</h3>
+                                    <p class="text-gray-600 text-sm sm:text-base">${product.material}</p>
+                                </div>
+                            ` : ''}
+                            
+                            ${product.care ? `
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-2 sm:mb-3">ការថែទាំ</h3>
+                                    <p class="text-gray-600 text-sm sm:text-base">${product.care}</p>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="sku-info pt-4 sm:pt-6 border-t border-gray-200">
+                                <p class="text-gray-500 text-xs sm:text-sm">
+                                    <span class="font-medium">SKU:</span> ${product.sku}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show similar items section
+            document.getElementById('similarItems').classList.remove('hidden');
+        }
+        
+        // Display similar items
+        function displaySimilarItems(similarItems) {
+            const container = document.getElementById('similarItemsContainer');
+            
+            if (similarItems.length === 0) {
+                document.getElementById('similarItems').classList.add('hidden');
+                return;
+            }
+            
+            container.innerHTML = similarItems.slice(0, 4).map(product => `
+                <div class="product-card bg-white rounded-lg sm:rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 animate-slideUp">
+                    <a href="detail.html?id=${product.id}" class="block">
+                        <div class="product-image-container h-40 sm:h-48 md:h-56 bg-gray-100 overflow-hidden">
+                            <img src="${product.images[0]}" alt="${product.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="product-info p-3 sm:p-4">
+                            <h3 class="product-title text-sm sm:text-base font-medium text-gray-900 line-clamp-2 mb-2">${product.title}</h3>
+                            <div class="price-info flex items-center gap-2 mb-1">
+                                <span class="current-price text-base sm:text-lg font-bold text-gray-900">$${product.price.toFixed(2)}</span>
+                                ${product.originalPrice ? `
+                                    <span class="original-price text-xs sm:text-sm text-gray-500 line-through">$${product.originalPrice.toFixed(2)}</span>
+                                ` : ''}
+                            </div>
+                            ${product.discount ? `
+                                <span class="discount-badge inline-block bg-red-500 text-white text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full mb-2">
+                                    -${product.discount}%
+                                </span>
+                            ` : ''}
+                            <div class="rating flex items-center">
+                                <div class="stars flex text-yellow-400 text-xs sm:text-sm mr-1">
+                                    ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                                </div>
+                                <span class="text-gray-500 text-xs">(${product.reviews})</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+        }
+        
+        // Find similar items based on category and tags
+        function findSimilarItems(allProducts, currentProduct) {
+            return allProducts
+                .filter(product => 
+                    product.id !== currentProduct.id && 
+                    (product.category === currentProduct.category || 
+                     product.tags.some(tag => currentProduct.tags.includes(tag)))
+                )
+                .slice(0, 8); // Limit to 8 similar items
+        }
+        
+        // Load more similar items
+        function loadMoreSimilarItems() {
+            const container = document.getElementById('similarItemsContainer');
+            const currentItems = container.children.length;
+            
+            // Show loading skeleton
+            container.innerHTML += `
+                <div class="skeleton-item rounded-lg sm:rounded-xl h-64"></div>
+                <div class="skeleton-item rounded-lg sm:rounded-xl h-64"></div>
+                <div class="skeleton-item rounded-lg sm:rounded-xl h-64"></div>
+                <div class="skeleton-item rounded-lg sm:rounded-xl h-64"></div>
+            `;
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                const remainingItems = similarItemsCache.slice(currentItems, currentItems + 4);
+                
+                if (remainingItems.length > 0) {
+                    const newItemsHTML = remainingItems.map(product => `
+                        <div class="product-card bg-white rounded-lg sm:rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 animate-slideUp">
+                            <a href="detail.html?id=${product.id}" class="block">
+                                <div class="product-image-container h-40 sm:h-48 md:h-56 bg-gray-100 overflow-hidden">
+                                    <img src="${product.images[0]}" alt="${product.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                                </div>
+                                <div class="product-info p-3 sm:p-4">
+                                    <h3 class="product-title text-sm sm:text-base font-medium text-gray-900 line-clamp-2 mb-2">${product.title}</h3>
+                                    <div class="price-info flex items-center gap-2 mb-1">
+                                        <span class="current-price text-base sm:text-lg font-bold text-gray-900">$${product.price.toFixed(2)}</span>
+                                        ${product.originalPrice ? `
+                                            <span class="original-price text-xs sm:text-sm text-gray-500 line-through">$${product.originalPrice.toFixed(2)}</span>
+                                        ` : ''}
+                                    </div>
+                                    ${product.discount ? `
+                                        <span class="discount-badge inline-block bg-red-500 text-white text-xs font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full mb-2">
+                                            -${product.discount}%
+                                        </span>
+                                    ` : ''}
+                                    <div class="rating flex items-center">
+                                        <div class="stars flex text-yellow-400 text-xs sm:text-sm mr-1">
+                                            ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                                        </div>
+                                        <span class="text-gray-500 text-xs">(${product.reviews})</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    `).join('');
+                    
+                    // Remove skeletons and add new items
+                    const skeletons = document.querySelectorAll('.skeleton-item');
+                    skeletons.forEach(skeleton => skeleton.remove());
+                    container.innerHTML += newItemsHTML;
+                    
+                    // If no more items to load, hide "load more" button
+                    if (container.children.length >= similarItemsCache.length) {
+                        document.querySelector('#similarItems button').style.display = 'none';
+                    }
+                    
+                    // Show notification
+                    showNotification(`បានបន្ថែមទំនិញស្រដៀងគ្នា ${remainingItems.length} ផលិតផល`, 'success');
+                }
+            }, 1000);
+        }
+        
+        // ========== PRODUCT INTERACTION FUNCTIONS ==========
+        // Change main product image
+        function changeMainImage(imageUrl, thumbnailElement) {
+            // Update main image
+            document.getElementById('mainProductImage').src = imageUrl;
+            
+            // Update active thumbnail
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumb => {
+                thumb.classList.remove('border-2', 'border-black');
+                thumb.classList.add('border', 'border-gray-300');
+            });
+            
+            thumbnailElement.classList.remove('border', 'border-gray-300');
+            thumbnailElement.classList.add('border-2', 'border-black');
+        }
+        
+        // Select color
+        function selectColor(color, element) {
+            selectedColor = color;
+            
+            // Update active color circle
+            const colorCircles = document.querySelectorAll('.color-circle');
+            colorCircles.forEach(circle => {
+                circle.classList.remove('active', 'border-2', 'border-black');
+                circle.classList.add('border', 'border-gray-300');
+            });
+            
+            element.classList.remove('border', 'border-gray-300');
+            element.classList.add('active', 'border-2', 'border-black');
+        }
+        
+        // Select size
+        function selectSize(size, element) {
+            selectedSize = size;
+            
+            // Update active size option
+            const sizeOptions = document.querySelectorAll('.size-option');
+            sizeOptions.forEach(option => {
+                option.classList.remove('selected', 'bg-black', 'text-white');
+                option.classList.add('border-gray-300', 'hover:bg-gray-50');
+            });
+            
+            element.classList.remove('border-gray-300', 'hover:bg-gray-50');
+            element.classList.add('selected', 'bg-black', 'text-white');
+        }
+        
+        // Change quantity
+        function changeQuantity(change) {
+            const quantityInput = document.getElementById('quantityInput');
+            let newQuantity = parseInt(quantityInput.value) + change;
+            
+            if (newQuantity < 1) newQuantity = 1;
+            if (newQuantity > 10) newQuantity = 10;
+            
+            quantityInput.value = newQuantity;
+            quantity = newQuantity;
+        }
+        
+        // Add to cart
+        function addToCart() {
+            if (!currentProduct) return;
+            
+            // Validate selection
+            if (!selectedColor) {
+                showNotification('សូមជ្រើសរើសពណ៌មុននឹងបន្ថែមទៅកន្ត្រក់', 'warning');
+                return;
+            }
+            
+            if (!selectedSize) {
+                showNotification('សូមជ្រើសរើសទំហំមុននឹងបន្ថែមទៅកន្ត្រក់', 'warning');
+                return;
+            }
+            
+            // Check if item already exists in cart
+            const existingItemIndex = cartItems.findIndex(item => 
+                item.id === currentProduct.id && 
+                item.color === selectedColor && 
+                item.size === selectedSize
+            );
+            
+            if (existingItemIndex > -1) {
+                // Update quantity
+                cartItems[existingItemIndex].quantity += quantity;
+            } else {
+                // Add new item
+                const cartItem = {
+                    id: currentProduct.id,
+                    title: currentProduct.title,
+                    price: currentProduct.price,
+                    color: selectedColor,
+                    size: selectedSize,
+                    quantity: quantity,
+                    image: currentProduct.images[0],
+                    sku: currentProduct.sku,
+                    discount: currentProduct.discount || 0,
+                    originalPrice: currentProduct.originalPrice || currentProduct.price
+                };
+                
+                cartItems.push(cartItem);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('ten11Cart', JSON.stringify(cartItems));
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Show success notification
+            showNotification(`បានបន្ថែម "${currentProduct.title}" ទៅកន្ត្រក់របស់អ្នក`, 'success');
+        }
+        
+        // Buy now function
+        function buyNow() {
+            addToCart();
+            
+            // Open cart modal after a short delay
+            setTimeout(() => {
+                openCartModal();
+            }, 500);
+        }
+        
+        // ========== CART FUNCTIONS ==========
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+        
+        // Open cart modal
+        function openCartModal() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Update cart content
+            updateCartModalContent();
+        }
+        
+        // Close cart modal
+        function closeCartModal() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Update cart modal content
+        function updateCartModalContent() {
+            const container = document.getElementById('cartItemsContainer');
+            const emptyMessage = document.getElementById('cartEmptyMessage');
+            const summary = document.getElementById('cartSummary');
+            const buttons = document.getElementById('cartButtons');
+            
+            if (cartItems.length === 0) {
+                container.innerHTML = '';
+                emptyMessage.classList.remove('hidden');
+                summary.classList.add('hidden');
+                return;
+            }
+            
+            emptyMessage.classList.add('hidden');
+            summary.classList.remove('hidden');
+            
+            // Render cart items
+            container.innerHTML = cartItems.map((item, index) => `
+                <div class="cart-item flex gap-3 sm:gap-4 py-3 sm:py-4 border-b border-gray-200" data-index="${index}">
+                    <div class="image-container w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 bg-gray-100 rounded overflow-hidden">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="item-details flex-1 min-w-0">
+                        <h4 class="item-title text-sm sm:text-base font-medium text-gray-900 truncate">${item.title}</h4>
+                        <div class="item-meta text-xs sm:text-sm text-gray-600 mb-1 sm:mb-2">
+                            <span class="mr-2 sm:mr-3">ពណ៌: ${item.color}</span>
+                            <span>ទំហំ: ${item.size}</span>
+                        </div>
+                        <div class="item-price flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm sm:text-base font-bold text-gray-900">$${(item.price * item.quantity).toFixed(2)}</span>
+                                ${item.discount > 0 ? `
+                                    <span class="text-xs text-red-500 font-medium">-${item.discount}%</span>
+                                ` : ''}
+                            </div>
+                            <div class="quantity-controls flex items-center border border-gray-300 rounded-lg">
+                                <button onclick="updateCartItemQuantity(${index}, -1)" class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-gray-600 hover:bg-gray-100">-</button>
+                                <span class="w-6 sm:w-8 text-center text-xs sm:text-sm font-medium">${item.quantity}</span>
+                                <button onclick="updateCartItemQuantity(${index}, 1)" class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-gray-600 hover:bg-gray-100">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="removeCartItem(${index})" class="text-gray-400 hover:text-red-500 transition-colors self-start">
+                        <i class="fas fa-times text-sm sm:text-base"></i>
+                    </button>
+                </div>
+            `).join('');
+            
+            // Update summary
+            updateCartSummary();
+        }
+        
+        // Update cart item quantity
+        function updateCartItemQuantity(index, change) {
+            if (cartItems[index]) {
+                const newQuantity = cartItems[index].quantity + change;
+                
+                if (newQuantity < 1) {
+                    removeCartItem(index);
+                } else if (newQuantity > 10) {
+                    showNotification('មិនអាចទិញលើសពី 10 តម្លៃក្នុងមួយទំនិញ', 'warning');
+                    return;
+                } else {
+                    cartItems[index].quantity = newQuantity;
+                    localStorage.setItem('ten11Cart', JSON.stringify(cartItems));
+                    updateCartModalContent();
+                    updateCartCount();
+                }
+            }
+        }
+        
+        // Remove cart item
+        function removeCartItem(index) {
+            if (confirm('តើអ្នកពិតជាចង់លុបផលិតផលនេះចេញពីកន្ត្រក់មែនទេ?')) {
+                cartItems.splice(index, 1);
+                localStorage.setItem('ten11Cart', JSON.stringify(cartItems));
+                updateCartModalContent();
+                updateCartCount();
+                showNotification('បានលុបផលិតផលចេញពីកន្ត្រក់', 'success');
+            }
+        }
+        
+        // Update cart summary - WITHOUT TAX
+        function updateCartSummary() {
+            const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 40 ? 0 : 5.00;
+            const total = subtotal + shipping; // Remove tax
+            
+            document.getElementById('modalTotalItems').textContent = `${totalItems} តម្លៃ`;
+            document.getElementById('modalSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('modalShipping').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+            document.getElementById('modalTotalPrice').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('checkoutTotal').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Continue shopping
+        function continueShopping() {
+            closeCartModal();
+        }
+        
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cartItems.length === 0) {
+                showNotification('កន្ត្រក់ទទេ. សូមបន្ថែមទំនិញមុននឹងបញ្ជាទិញ', 'warning');
+                return;
+            }
+            
+            closeCartModal();
+            showPaymentModal();
+        }
+        
+        // ========== PAYMENT FUNCTIONS ==========
+        // Show payment modal
+        function showPaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            const content = document.getElementById('paymentModalContent');
+            
+            // Calculate total - WITHOUT TAX
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 40 ? 0 : 5.00;
+            const total = subtotal + shipping;
+            
+            content.innerHTML = `
+                <div class="payment-modal-inner">
+                    <!-- Header -->
+                    <div class="bg-black px-4 sm:px-6 py-3 sm:py-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base sm:text-lg font-bold text-white">
+                                <i class="fas fa-credit-card mr-2"></i>ការបង់ប្រាក់
+                            </h3>
+                            <button onclick="closePaymentModal()" class="text-white hover:text-gray-300 text-lg sm:text-xl">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Steps -->
+                    <div class="px-4 sm:px-6 py-4 sm:py-6">
+                        <!-- Step 1: Customer Information -->
+                        <div class="mb-6 sm:mb-8">
+                            <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">ព័ត៌មានអតិថិជន</h4>
+                            <div class="space-y-3 sm:space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">ឈ្មោះពេញ *</label>
+                                        <input type="text" id="customerName" class="w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:border-black focus:ring-2 focus:ring-black focus:outline-none" placeholder="បញ្ចូលឈ្មោះពេញ" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">លេខទូរស័ព្ទ *</label>
+                                        <input type="tel" id="customerPhone" class="w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:border-black focus:ring-2 focus:ring-black focus:outline-none" placeholder="012 345 678" required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">អ៊ីមែល</label>
+                                    <input type="email" id="customerEmail" class="w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:border-black focus:ring-2 focus:ring-black focus:outline-none" placeholder="youremail@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">អាសយដ្ឋានដឹកជញ្ជូន *</label>
+                                    <textarea id="customerAddress" rows="3" class="w-full border border-gray-300 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:border-black focus:ring-2 focus:ring-black focus:outline-none" placeholder="ផ្ទះលេខ, ផ្លូវ, សង្កាត់, ខណ្ឌ, រាជធានីភ្នំពេញ" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Order Summary -->
+                        <div class="mb-6 sm:mb-8">
+                            <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">ការបញ្ជាទិញរបស់អ្នក</h4>
+                            <div class="space-y-3 sm:space-y-4">
+                                ${cartItems.map(item => `
+                                    <div class="order-item flex justify-between items-center py-2 border-b border-gray-200">
+                                        <div class="flex-1">
+                                            <p class="text-sm sm:text-base font-medium text-gray-900 truncate">${item.title} (${item.quantity}x)</p>
+                                            <p class="text-xs sm:text-sm text-gray-600">${item.color} | ${item.size}</p>
+                                        </div>
+                                        <span class="text-sm sm:text-base font-bold text-gray-900">$${(item.price * item.quantity).toFixed(2)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Payment Method -->
+                        <div class="mb-6 sm:mb-8">
+                            <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-3 sm:mb-4">ជ្រើសរើសវិធីបង់ប្រាក់</h4>
+                            <div class="payment-methods grid grid-cols-2 gap-3 sm:gap-4">
+                                <div class="payment-method border-2 border-gray-300 rounded-lg p-3 sm:p-4 cursor-pointer text-center hover:border-black transition-all" onclick="selectPaymentMethod('aba-pay')">
+                                    <i class="fas fa-qrcode text-2xl sm:text-3xl text-blue-600 mb-2"></i>
+                                    <p class="text-xs sm:text-sm font-medium">ABA Pay</p>
+                                </div>
+                                <div class="payment-method border-2 border-gray-300 rounded-lg p-3 sm:p-4 cursor-pointer text-center hover:border-black transition-all" onclick="selectPaymentMethod('cash')">
+                                    <i class="fas fa-money-bill-wave text-2xl sm:text-3xl text-green-600 mb-2"></i>
+                                    <p class="text-xs sm:text-sm font-medium">បង់ប្រាក់ពេលទទួល</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Payment Details -->
+                        <div id="paymentDetails" class="hidden">
+                            <!-- Content will be populated based on selected payment method -->
+                        </div>
+                        
+                        <!-- Order Summary -->
+                        <div class="border-t border-gray-300 pt-4 sm:pt-6 mt-4 sm:mt-6">
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600 text-sm sm:text-base">តម្លៃសរុប:</span>
+                                    <span class="font-medium text-sm sm:text-base">$${subtotal.toFixed(2)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600 text-sm sm:text-base">ដឹកជញ្ជូន:</span>
+                                    <span class="font-medium text-sm sm:text-base">${shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`}</span>
+                                </div>
+                                <div class="flex justify-between text-base sm:text-lg font-bold mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-300">
+                                    <span>ត្រូវបង់សរុប:</span>
+                                    <span class="text-red-600">$${total.toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button id="submitOrderBtn" class="w-full bg-black text-white py-3 sm:py-4 rounded-lg font-bold text-sm sm:text-base hover:bg-gray-800 transition-colors mt-6 sm:mt-8 disabled:opacity-50 disabled:cursor-not-allowed" onclick="validateAndSubmitOrder()" disabled>
+                            បញ្ជាក់ការបញ្ជាទិញ
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close payment modal
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Calculate total - WITHOUT TAX
+        function calculateTotal() {
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 40 ? 0 : 5.00;
+            return subtotal + shipping;
+        }
+        
+        // Validate and submit order
+        function validateAndSubmitOrder() {
+            // Get customer info
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            
+            // Validation
+            if (!name) {
+                showNotification('សូមបញ្ចូលឈ្មោះពេញ', 'warning');
+                return;
+            }
+            
+            if (!phone) {
+                showNotification('សូមបញ្ចូលលេខទូរស័ព្ទ', 'warning');
+                return;
+            }
+            
+            if (!address) {
+                showNotification('សូមបញ្ចូលអាសយដ្ឋានដឹកជញ្ជូន', 'warning');
+                return;
+            }
+            
+            // Save customer info
+            customerInfo = { name, email, phone, address };
+            
+            // Check if payment method is selected
+            if (!selectedPaymentMethod) {
+                showNotification('សូមជ្រើសរើសវិធីបង់ប្រាក់', 'warning');
+                return;
+            }
+            
+            // If ABA Pay is selected, show receipt upload modal
+            if (selectedPaymentMethod === 'aba-pay') {
+                showTelegramReceiptUpload();
+            } else {
+                // For cash on delivery, proceed to submit order
+                submitOrder();
+            }
+        }
+        
+        // Select payment method
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update UI
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(pm => {
+                pm.classList.remove('selected', 'border-black', 'bg-gray-50');
+                pm.classList.add('border-gray-300');
+            });
+            
+            event.currentTarget.classList.add('selected', 'border-black', 'bg-gray-50');
+            event.currentTarget.classList.remove('border-gray-300');
+            
+            // Show payment details
+            const paymentDetails = document.getElementById('paymentDetails');
+            paymentDetails.classList.remove('hidden');
+            
+            if (method === 'aba-pay') {
+                currentOrderNumber = 'TEN11-' + Date.now();
+                paymentDetails.innerHTML = `
+                    <div class="aba-pay-details bg-gray-50 p-4 sm:p-6 rounded-lg">
+                        <!-- ABA Pay Header -->
+                        <div class="aba-pay-header rounded-lg p-4 mb-4 flex items-center gap-4">
+                            <div class="aba-pay-logo">
+                                ABA
+                            </div>
+                            <div>
+                                <h5 class="text-lg font-bold">ABA'PAY</h5>
+                                <p class="text-sm opacity-90">Scan.Pay.Done.</p>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-sm sm:text-base font-bold text-gray-900 mb-3 sm:mb-4">ព័ត៌មានបង់ប្រាក់តាម ABA Pay</h5>
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="bank-info">
+                                <p class="text-xs sm:text-sm font-medium text-gray-900 mb-1">ឈ្មោះអ្នកទទួល:</p>
+                                <p class="text-sm sm:text-base font-bold text-gray-900">OEURN SREYNET</p>
+                            </div>
+                            <div class="bank-info">
+                                <p class="text-xs sm:text-sm font-medium text-gray-900 mb-1">លេខគណនី:</p>
+                                <p class="text-sm sm:text-base font-bold text-gray-900">123 456 789</p>
+                            </div>
+                            <div class="bank-info">
+                                <p class="text-xs sm:text-sm font-medium text-gray-900 mb-1">លេខបញ្ជាទិញ:</p>
+                                <p class="text-sm sm:text-base font-bold text-gray-900">${currentOrderNumber}</p>
+                            </div>
+                            <div class="bank-info">
+                                <p class="text-xs sm:text-sm font-medium text-gray-900 mb-1">តម្លៃត្រូវបង់:</p>
+                                <p class="text-sm sm:text-base font-bold text-red-600">$${calculateTotal().toFixed(2)}</p>
+                            </div>
+                            <div class="qr-code-container mt-4">
+                                <div class="bg-white p-4 rounded-lg border border-gray-300">
+                                    <img src="photo_2025-12-22_18-54-04.jpg" alt="ABA Pay QR Code" class="w-full h-auto rounded-lg">
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-3">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                សូមស្កេន QR Code ដើម្បីបង់ប្រាក់
+                            </p>
+                        </div>
+                        
+                        <!-- Upload Receipt Button -->
+                        <div class="mt-6">
+                            <button onclick="showTelegramReceiptUpload()" class="w-full telegram-btn text-white py-3 rounded-lg font-bold text-sm sm:text-base flex items-center justify-center gap-2">
+                                <i class="fab fa-telegram mr-2"></i>
+                                បានបង់រួច? ចូលផ្ញើបង្កាន់ដៃ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (method === 'cash') {
+                paymentDetails.innerHTML = `
+                    <div class="cash-on-delivery-details bg-gray-50 p-4 sm:p-6 rounded-lg">
+                        <h5 class="text-sm sm:text-base font-bold text-gray-900 mb-3 sm:mb-4">បង់ប្រាក់ពេលទទួល</h5>
+                        <div class="space-y-3 sm:space-y-4">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-truck text-2xl text-green-600"></i>
+                                <div>
+                                    <p class="text-sm sm:text-base font-medium text-gray-900">ដឹកជញ្ជូនដល់ទ្វារ</p>
+                                    <p class="text-xs sm:text-sm text-gray-600">យើងនឹងទំនាក់ទំនងអ្នកតាមលេខទូរស័ព្ទ</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-clock text-2xl text-blue-600"></i>
+                                <div>
+                                    <p class="text-sm sm:text-base font-medium text-gray-900">រយៈពេលដឹកជញ្ជូន: 1-3 ថ្ងៃ</p>
+                                    <p class="text-xs sm:text-sm text-gray-600">ថ្ងៃធ្វើការ ម៉ោង 8:00 - 18:00</p>
+                                </div>
+                            </div>
+                            <div class="text-xs sm:text-sm text-gray-600 mt-3">
+                                <i class="fas fa-exclamation-triangle mr-2 text-yellow-500"></i>
+                                សូមរៀបចំប្រាក់សម្រាប់បង់ពេលទទួលទំនិញ
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Enable submit button
+            document.getElementById('submitOrderBtn').disabled = false;
+        }
+        
+        // Show Telegram receipt upload modal
+        function showTelegramReceiptUpload() {
+            const modal = document.getElementById('telegramReceiptModal');
+            const content = document.getElementById('telegramReceiptContent');
+            
+            content.innerHTML = `
+                <div class="telegram-receipt-modal-inner">
+                    <!-- Header -->
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 px-4 sm:px-6 py-3 sm:py-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base sm:text-lg font-bold text-white">
+                                <i class="fab fa-telegram mr-2"></i>ផ្ញើបង្កាន់ដៃបង់ប្រាក់
+                            </h3>
+                            <button onclick="closeTelegramReceiptModal()" class="text-white hover:text-gray-200 text-lg sm:text-xl">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="px-4 sm:px-6 py-4 sm:py-6">
+                        <div class="mb-6">
+                            <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-2">ព័ត៌មានបញ្ជាទិញ</h4>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p class="text-sm font-medium text-gray-900">លេខបញ្ជាទិញ: <span class="font-bold">${currentOrderNumber}</span></p>
+                                <p class="text-sm font-medium text-gray-900 mt-1">តម្លៃត្រូវបង់: <span class="font-bold text-red-600">$${calculateTotal().toFixed(2)}</span></p>
+                            </div>
+                        </div>
+                        
+                        <!-- Upload Area -->
+                        <div class="mb-6">
+                            <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-2">ផ្ញើរូបថតបង្កាន់ដៃ</h4>
+                            <div id="uploadArea" class="upload-area" onclick="document.getElementById('receiptFileInput').click()">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+                                <p class="text-gray-600 font-medium mb-1">ចុចដើម្បីបង្ហោះរូបថតបង្កាន់ដៃ</p>
+                                <p class="text-gray-400 text-sm">ឬអូសទម្លាក់ឯកសារនៅទីនេះ</p>
+                                <p class="text-gray-400 text-xs mt-2">ទ្រង់ទ្រាយដែលអាចទទួលយកបាន: JPG, PNG, PDF</p>
+                            </div>
+                            <input type="file" id="receiptFileInput" class="hidden" accept="image/*,.pdf" onchange="handleFileUpload(event)">
+                            
+                            <!-- File Preview -->
+                            <div id="filePreview" class="mt-4 hidden">
+                                <div class="flex items-center justify-between bg-green-50 p-3 rounded-lg border border-green-200">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                                        <div>
+                                            <p id="fileName" class="text-sm font-medium text-gray-900">file_name.jpg</p>
+                                            <p id="fileSize" class="text-xs text-gray-500">1.2 MB</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="removeUploadedFile()" class="text-gray-400 hover:text-red-500">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Telegram Channel Info -->
+                        <div class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fab fa-telegram text-blue-500 text-2xl"></i>
+                                <div>
+                                    <h5 class="font-bold text-gray-900">TEN·ELEVEN Telegram Channel</h5>
+                                    <p class="text-sm text-gray-600">@Ten11netbot</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-700 mb-3">
+                                សូមផ្ញើរូបថតបង្កាន់ដៃទៅក្នុង Telegram Channel របស់យើង ដើម្បីឱ្យក្រុមការងារផ្ទៀងផ្ទាត់ការបង់ប្រាក់របស់អ្នក។
+                            </p>
+                            <a href="https://t.me/Ten11netbot" target="_blank" class="inline-flex items-center gap-2 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                                <i class="fab fa-telegram"></i>
+                                ចូលទៅកាន់ Telegram
+                            </a>
+                        </div>
+                        
+                        <!-- Instructions -->
+                        <div class="mb-6">
+                            <h5 class="font-bold text-gray-900 mb-2">របៀបផ្ញើបង្កាន់ដៃ:</h5>
+                            <ol class="list-decimal pl-5 space-y-2 text-sm text-gray-700">
+                                <li>បង់ប្រាក់តាមរយៈ ABA Pay ដោយស្កេន QR Code</li>
+                                <li>ថតរូបបង្កាន់ដៃបង់ប្រាក់</li>
+                                <li>ផ្ញើរូបថតបង្កាន់ដៃទៅក្នុង Telegram Channel</li>
+                                <li>បញ្ចូលលេខបញ្ជាទិញ: <span class="font-bold">${currentOrderNumber}</span></li>
+                                <li>រង់ចាំការបញ្ជាក់ពីក្រុមការងាររបស់យើង</li>
+                            </ol>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="flex gap-3">
+                            <button onclick="closeTelegramReceiptModal()" class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors">
+                                បិទ
+                            </button>
+                            <button onclick="sendToTelegram()" class="flex-1 telegram-btn text-white py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed" id="sendTelegramBtn" disabled>
+                                <i class="fab fa-telegram"></i>
+                                ផ្ញើទៅ Telegram
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            // Initialize drag and drop
+            initializeDragAndDrop();
+        }
+        
+        // Close Telegram receipt modal
+        function closeTelegramReceiptModal() {
+            const modal = document.getElementById('telegramReceiptModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Initialize drag and drop
+        function initializeDragAndDrop() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('receiptFileInput');
+            
+            if (!uploadArea) return;
+            
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            // Highlight drop area when item is dragged over it
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            // Handle dropped files
+            uploadArea.addEventListener('drop', handleDrop, false);
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            function highlight() {
+                uploadArea.classList.add('dragover');
+            }
+            
+            function unhighlight() {
+                uploadArea.classList.remove('dragover');
+            }
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFiles(files);
+            }
+        }
+        
+        // Handle file upload
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            handleFiles(files);
+        }
+        
+        // Handle files
+        function handleFiles(files) {
+            if (files.length === 0) return;
+            
+            const file = files[0];
+            
+            // Validate file type
+            const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+            if (!validTypes.includes(file.type)) {
+                showNotification('សូមជ្រើសរើសឯកសារប្រភេទ JPG, PNG ឬ PDF', 'warning');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('ទំហំឯកសារត្រូវតែតូចជាង 5MB', 'warning');
+                return;
+            }
+            
+            uploadedReceiptFile = file;
+            
+            // Update UI
+            document.getElementById('filePreview').classList.remove('hidden');
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            document.getElementById('sendTelegramBtn').disabled = false;
+            
+            showNotification('បានបង្ហោះឯកសារបង្កាន់ដៃដោយជោគជ័យ', 'success');
+        }
+        
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Remove uploaded file
+        function removeUploadedFile() {
+            uploadedReceiptFile = null;
+            document.getElementById('filePreview').classList.add('hidden');
+            document.getElementById('receiptFileInput').value = '';
+            document.getElementById('sendTelegramBtn').disabled = true;
+        }
+        
+        // Send to Telegram
+        async function sendToTelegram() {
+            if (!uploadedReceiptFile) {
+                showNotification('សូមបង្ហោះឯកសារបង្កាន់ដៃមុននឹងផ្ញើ', 'warning');
+                return;
+            }
+            
+            // Disable button
+            const sendBtn = document.getElementById('sendTelegramBtn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                    កំពុងផ្ញើ...
+                </div>
+            `;
+            
+            try {
+                // Create order object
+                const order = {
+                    orderId: currentOrderNumber,
+                    date: new Date().toISOString(),
+                    customer: customerInfo,
+                    items: cartItems,
+                    paymentMethod: 'aba-pay',
+                    status: 'pending_payment_verification',
+                    total: calculateTotal(),
+                    receiptUploaded: true
+                };
+                
+                // Send order to Telegram
+                const telegramSent = await sendOrderToTelegramBot(order);
+                
+                if (telegramSent) {
+                    // Show success message
+                    showNotification('បានផ្ញើបង្កាន់ដៃទៅកាន់ Telegram ដោយជោគជ័យ!', 'success');
+                    
+                    // Update button
+                    sendBtn.innerHTML = `
+                        <i class="fas fa-check-circle"></i>
+                        បានផ្ញើរួច
+                    `;
+                    sendBtn.classList.remove('telegram-btn');
+                    sendBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+                    
+                    // Close modal after 2 seconds and submit order
+                    setTimeout(() => {
+                        closeTelegramReceiptModal();
+                        
+                        // Submit the order
+                        submitOrder();
+                    }, 2000);
+                } else {
+                    showNotification('មានបញ្ហាក្នុងការផ្ញើទៅ Telegram', 'error');
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = `
+                        <i class="fab fa-telegram"></i>
+                        ផ្ញើទៅ Telegram
+                    `;
+                }
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                showNotification('មានបញ្ហាក្នុងការផ្ញើទៅ Telegram', 'error');
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = `
+                    <i class="fab fa-telegram"></i>
+                    ផ្ញើទៅ Telegram
+                `;
+            }
+        }
+        
+        // Submit order
+        async function submitOrder() {
+            if (!selectedPaymentMethod) {
+                showNotification('សូមជ្រើសរើសវិធីបង់ប្រាក់', 'warning');
+                return;
+            }
+            
+            // Create order object
+            if (!currentOrderNumber) {
+                currentOrderNumber = 'TEN11-' + Date.now();
+            }
+            
+            const order = {
+                orderId: currentOrderNumber,
+                date: new Date().toISOString(),
+                customer: customerInfo,
+                items: cartItems,
+                paymentMethod: selectedPaymentMethod,
+                status: selectedPaymentMethod === 'aba-pay' ? 'pending_payment_verification' : 'pending',
+                total: calculateTotal(),
+                receiptUploaded: !!uploadedReceiptFile
+            };
+            
+            // Disable submit button
+            const submitBtn = document.getElementById('submitOrderBtn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+                    <div class="flex items-center justify-center gap-2">
+                        <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                        កំពុងដំណើរការ...
+                    </div>
+                `;
+            }
+            
+            try {
+                // Send order to Telegram Bot
+                const telegramSent = await sendOrderToTelegramBot(order);
+                
+                if (telegramSent) {
+                    // Save order to localStorage
+                    const orders = JSON.parse(localStorage.getItem('ten11Orders')) || [];
+                    orders.push(order);
+                    localStorage.setItem('ten11Orders', JSON.stringify(orders));
+                    
+                    // Clear cart
+                    cartItems = [];
+                    localStorage.setItem('ten11Cart', JSON.stringify(cartItems));
+                    updateCartCount();
+                    
+                    // Close payment modal
+                    closePaymentModal();
+                    
+                    // Show success message
+                    showNotification('ការបញ្ជាទិញរបស់អ្នកត្រូវបានទទួលជោគជ័យ!', 'success');
+                    
+                    // Show order confirmation
+                    setTimeout(() => {
+                        alert(`សូមអរគុណសម្រាប់ការបញ្ជាទិញ។
+                        
+លេខបញ្ជាទិញ: ${order.orderId}
+ឈ្មោះ: ${customerInfo.name}
+លេខទូរស័ព្ទ: ${customerInfo.phone}
+អាសយដ្ឋាន: ${customerInfo.address}
+តម្លៃសរុប: $${order.total.toFixed(2)}
+វិធីបង់ប្រាក់: ${selectedPaymentMethod === 'aba-pay' ? 'ABA Pay' : 'បង់ប្រាក់ពេលទទួល'}
+ស្ថានភាព: ${order.paymentMethod === 'aba-pay' ? 'កំពុងរង់ចាំការផ្ទៀងផ្ទាត់បង្កាន់ដៃ' : 'កំពុងរៀបចំការដឹកជញ្ជូន'}
+
+ក្រុមការងាររបស់យើងនឹងទំនាក់ទំនងអ្នកឆាប់ៗនេះ។`);
+                        
+                        // Redirect to home page
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    }, 1000);
+                } else {
+                    showNotification('មានបញ្ហាក្នុងការបញ្ជូនការបញ្ជាទិញ', 'error');
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'បញ្ជាក់ការបញ្ជាទិញ';
+                    }
+                }
+            } catch (error) {
+                console.error('Error submitting order:', error);
+                showNotification('មានបញ្ហាក្នុងការបញ្ជូនការបញ្ជាទិញ', 'error');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'បញ្ជាក់ការបញ្ជាទិញ';
+                }
+            }
+        }
+        
+        // Send order to Telegram Bot
+        async function sendOrderToTelegramBot(order) {
+            const botToken = '8343954350:AAGkHg2TFnvBZPD6dOKf3epvukIamnQQNtk';
+            const chatId = '1113224105'; // Your Telegram user ID
+            
+            // Format order details for Telegram
+            const itemsText = order.items.map(item => 
+                `• ${item.title} (${item.quantity}x) - $${(item.price * item.quantity).toFixed(2)}\n  ពណ៌: ${item.color}, ទំហំ: ${item.size}`
+            ).join('\n');
+            
+            const messageText = `
+🛒 **ការបញ្ជាទិញថ្មី | TEN·ELEVEN**
+
+📋 **លេខបញ្ជាទិញ:** ${order.orderId}
+📅 **កាលបរិច្ឆេទ:** ${new Date(order.date).toLocaleString('km-KH')}
+
+👤 **ព័ត៌មានអតិថិជន:**
+• ឈ្មោះ: ${order.customer.name}
+• អ៊ីមែល: ${order.customer.email || 'មិនមាន'}
+• លេខទូរស័ព្ទ: ${order.customer.phone}
+• អាសយដ្ឋាន: ${order.customer.address}
+
+🛍️ **ទំនិញ:**
+${itemsText}
+
+💰 **សេចក្តីសង្ខេប:**
+• តម្លៃសរុប: $${order.total.toFixed(2)}
+• វិធីបង់ប្រាក់: ${order.paymentMethod === 'aba-pay' ? 'ABA Pay' : 'បង់ប្រាក់ពេលទទួល'}
+• ស្ថានភាព: ${order.status === 'pending_payment_verification' ? 'កំពុងរង់ចាំការផ្ទៀងផ្ទាត់បង្កាន់ដៃ' : 'កំពុងរៀបចំ'}
+
+⏰ **សម្គាល់:** ការបញ្ជាទិញនេះបានទទួលនៅ ${new Date().toLocaleTimeString('km-KH')}
+            `;
+            
+            try {
+                // Send to Telegram Bot
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: messageText,
+                        parse_mode: 'Markdown',
+                        disable_notification: false
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    console.log('Order sent to Telegram successfully:', data);
+                    
+                    // If there's a receipt file, send it as photo
+                    if (uploadedReceiptFile && selectedPaymentMethod === 'aba-pay') {
+                        await sendReceiptToTelegram(botToken, chatId, order.orderId);
+                    }
+                    
+                    return true;
+                } else {
+                    console.error('Telegram API error:', data);
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+        
+        // Send receipt to Telegram
+        async function sendReceiptToTelegram(botToken, chatId, orderId) {
+            if (!uploadedReceiptFile) return;
+            
+            const formData = new FormData();
+            formData.append('chat_id', chatId);
+            formData.append('photo', uploadedReceiptFile);
+            formData.append('caption', `📄 បង្កាន់ដៃបង់ប្រាក់សម្រាប់ការបញ្ជាទិញ: ${orderId}`);
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                console.log('Receipt sent to Telegram:', data);
+            } catch (error) {
+                console.error('Error sending receipt to Telegram:', error);
+            }
+        }
+        
+        // ========== SEARCH FUNCTIONS ==========
+        // Initialize search functionality
+        function initializeSearch() {
+            // Open search overlay
+            searchIconBtn.addEventListener('click', () => {
+                fullscreenSearch.classList.add('active');
+                searchInputFull.focus();
+                loadPopularProducts();
+                updateRecentSearchesUI();
+            });
+            
+            // Close search overlay
+            closeSearchBtn.addEventListener('click', closeSearchOverlay);
+            
+            // Close on ESC key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && fullscreenSearch.classList.contains('active')) {
+                    closeSearchOverlay();
+                }
+            });
+            
+            // Search input functionality
+            searchInputFull.addEventListener('input', handleSearchInput);
+            
+            // Clear search button
+            clearSearchFull.addEventListener('click', () => {
+                searchInputFull.value = '';
+                clearSearchFull.style.visibility = 'hidden';
+                searchResultsHeader.classList.add('hidden');
+                searchResultsContainerFull.innerHTML = '';
+                noResultsFull.classList.add('hidden');
+                popularProducts.classList.remove('hidden');
+            });
+            
+            // Quick categories
+            quickCategoriesFull.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const category = e.target.getAttribute('data-category');
+                    searchInputFull.value = category;
+                    handleSearchInput({ target: searchInputFull });
+                });
+            });
+            
+            // Sort functionality
+            sortByFull.addEventListener('change', () => {
+                if (searchInputFull.value.trim()) {
+                    performSearch(searchInputFull.value.trim());
+                }
+            });
+            
+            // Clear recent searches
+            clearRecentSearchesBtn.addEventListener('click', () => {
+                recentSearches = [];
+                localStorage.setItem('ten11RecentSearches', JSON.stringify(recentSearches));
+                updateRecentSearchesUI();
+            });
+        }
+        
+        // Close search overlay
+        function closeSearchOverlay() {
+            fullscreenSearch.classList.remove('active');
+            searchInputFull.value = '';
+            clearSearchFull.style.visibility = 'hidden';
+            searchResultsHeader.classList.add('hidden');
+            searchResultsContainerFull.innerHTML = '';
+            noResultsFull.classList.add('hidden');
+            loadingSpinnerFull.classList.add('hidden');
+            popularProducts.classList.remove('hidden');
+        }
+        
+        // Handle search input
+        function handleSearchInput(e) {
+            const query = e.target.value.trim();
+            
+            // Show/hide clear button
+            clearSearchFull.style.visibility = query ? 'visible' : 'hidden';
+            
+            if (query.length === 0) {
+                searchResultsHeader.classList.add('hidden');
+                searchResultsContainerFull.innerHTML = '';
+                noResultsFull.classList.add('hidden');
+                popularProducts.classList.remove('hidden');
+                return;
+            }
+            
+            // Hide popular products
+            popularProducts.classList.add('hidden');
+            
+            // Show loading spinner
+            loadingSpinnerFull.classList.remove('hidden');
+            searchResultsContainerFull.innerHTML = '';
+            noResultsFull.classList.add('hidden');
+            
+            // Debounce search
+            clearTimeout(window.searchTimeout);
+            window.searchTimeout = setTimeout(() => {
+                performSearch(query);
+            }, 300);
+        }
+        
+        // Perform search
+        function performSearch(query) {
+            // Add to recent searches
+            addToRecentSearches(query);
+            
+            // Update UI
+            searchQueryText.textContent = query;
+            
+            // Simulate API call
+            setTimeout(() => {
+                const results = allProductsData.filter(product => {
+                    const searchText = query.toLowerCase();
+                    return (
+                        product.title.toLowerCase().includes(searchText) ||
+                        product.category.toLowerCase().includes(searchText) ||
+                        product.tags.some(tag => tag.toLowerCase().includes(searchText)) ||
+                        product.description.toLowerCase().includes(searchText)
+                    );
+                });
+                
+                // Sort results
+                let sortedResults = [...results];
+                switch (sortByFull.value) {
+                    case 'price-low':
+                        sortedResults.sort((a, b) => a.price - b.price);
+                        break;
+                    case 'price-high':
+                        sortedResults.sort((a, b) => b.price - a.price);
+                        break;
+                    case 'newest':
+                        // Assuming newer products have higher IDs
+                        sortedResults.sort((a, b) => b.id - a.id);
+                        break;
+                    case 'popular':
+                        sortedResults.sort((a, b) => b.reviews - a.reviews);
+                        break;
+                    default:
+                        // Relevance - already filtered
+                        break;
+                }
+                
+                displaySearchResults(sortedResults);
+                loadingSpinnerFull.classList.add('hidden');
+            }, 500);
+        }
+        
+        // Display search results
+        function displaySearchResults(results) {
+            searchResultsHeader.classList.remove('hidden');
+            resultsCountFull.textContent = `${results.length} ទំនិញ`;
+            
+            if (results.length === 0) {
+                noResultsFull.classList.remove('hidden');
+                searchResultsContainerFull.innerHTML = '';
+                return;
+            }
+            
+            noResultsFull.classList.add('hidden');
+            
+            searchResultsContainerFull.innerHTML = results.map(product => `
+                <div class="search-result-item bg-white border border-gray-200 rounded-lg sm:rounded-xl p-4 sm:p-6 hover:shadow-md transition-all duration-300 animate-fadeIn cursor-pointer" onclick="openProductDetail(${product.id})">
+                    <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                        <div class="image-container w-full sm:w-32 h-48 sm:h-32 flex-shrink-0 bg-gray-100 rounded-lg overflow-hidden">
+                            <img src="${product.images[0]}" alt="${product.title}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="product-info flex-1">
+                            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+                                <div class="flex-1">
+                                    <h4 class="product-title text-base sm:text-lg font-bold text-gray-900 mb-1 sm:mb-2">
+                                        ${product.title}
+                                    </h4>
+                                    <p class="product-category text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">
+                                        <i class="fas fa-tag mr-1 sm:mr-2"></i>${product.category}
+                                    </p>
+                                    <p class="product-description text-xs sm:text-sm text-gray-700 line-clamp-2 mb-3 sm:mb-4">${product.description}</p>
+                                </div>
+                                <div class="price-section flex flex-col items-end">
+                                    <div class="current-price text-lg sm:text-xl font-bold text-gray-900 mb-1">$${product.price.toFixed(2)}</div>
+                                    ${product.originalPrice ? `
+                                        <div class="original-price text-sm sm:text-base text-gray-500 line-through mb-1">$${product.originalPrice.toFixed(2)}</div>
+                                        <div class="discount-badge bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                            -${product.discount}%
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 sm:gap-3 mt-3 sm:mt-4">
+                                ${product.tags.slice(0, 3).map(tag => `
+                                    <span class="tag bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">${tag}</span>
+                                `).join('')}
+                            </div>
+                            <div class="flex items-center justify-between mt-4 sm:mt-6">
+                                <div class="rating flex items-center">
+                                    <div class="stars flex text-yellow-400 text-xs sm:text-sm mr-1">
+                                        ${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}
+                                    </div>
+                                    <span class="text-gray-500 text-xs">(${product.reviews})</span>
+                                </div>
+                                <button onclick="quickAddToCart(${product.id}, event)" class="quick-add-btn bg-black text-white text-xs sm:text-sm font-medium px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg hover:bg-gray-800 transition-colors">
+                                    <i class="fas fa-plus mr-1 sm:mr-2"></i>បន្ថែមទៅកន្ត្រក់
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Open product detail page
+        function openProductDetail(productId) {
+            // Close search overlay first
+            closeSearchOverlay();
+            
+            // Navigate to product detail page
+            window.location.href = `detail.html?id=${productId}`;
+        }
+        
+        // Quick add to cart from search results
+        function quickAddToCart(productId, event) {
+            if (event) {
+                event.stopPropagation(); // Prevent opening product detail
+            }
+            
+            const product = allProductsData.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Check if item already exists in cart
+            const existingItemIndex = cartItems.findIndex(item => 
+                item.id === product.id && 
+                item.color === product.colors[0] && 
+                item.size === product.sizes[0]
+            );
+            
+            if (existingItemIndex > -1) {
+                cartItems[existingItemIndex].quantity += 1;
+            } else {
+                const cartItem = {
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    color: product.colors[0],
+                    size: product.sizes[0],
+                    quantity: 1,
+                    image: product.images[0],
+                    sku: product.sku,
+                    discount: product.discount || 0,
+                    originalPrice: product.originalPrice || product.price
+                };
+                
+                cartItems.push(cartItem);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('ten11Cart', JSON.stringify(cartItems));
+            
+            // Update cart count
+            updateCartCount();
+            
+            // Show success notification
+            showNotification(`បានបន្ថែម "${product.title}" ទៅកន្ត្រក់របស់អ្នក`, 'success');
+            
+            // Close search overlay if open
+            if (fullscreenSearch.classList.contains('active')) {
+                closeSearchOverlay();
+            }
+        }
+        
+        // Add to recent searches
+        function addToRecentSearches(query) {
+            // Remove if already exists
+            recentSearches = recentSearches.filter(item => item !== query);
+            
+            // Add to beginning
+            recentSearches.unshift(query);
+            
+            // Keep only last 5 searches
+            if (recentSearches.length > 5) {
+                recentSearches.pop();
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('ten11RecentSearches', JSON.stringify(recentSearches));
+            
+            // Update UI
+            updateRecentSearchesUI();
+        }
+        
+        // Update recent searches UI
+        function updateRecentSearchesUI() {
+            if (recentSearches.length === 0) {
+                recentSearchesFull.classList.add('hidden');
+                return;
+            }
+            
+            recentSearchesFull.classList.remove('hidden');
+            recentSearchesList.innerHTML = recentSearches.map(search => `
+                <button class="recent-search-tag bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm transition-colors" onclick="searchFromRecent('${search}')">
+                    <i class="fas fa-history mr-2"></i>${search}
+                </button>
+            `).join('');
+        }
+        
+        // Search from recent searches
+        function searchFromRecent(query) {
+            searchInputFull.value = query;
+            handleSearchInput({ target: searchInputFull });
+        }
+        
+        // Load popular products
+        function loadPopularProducts() {
+            if (!allProductsData || allProductsData.length === 0) return;
+            
+            // Get top rated products
+            const popular = [...allProductsData]
+                .sort((a, b) => b.reviews - a.reviews)
+                .slice(0, 5);
+            
+            popularProductsGrid.innerHTML = popular.map(product => `
+                <div class="popular-product bg-white rounded-lg sm:rounded-xl overflow-hidden shadow-sm">
+                    <a href="detail.html?id=${product.id}" class="block">
+                        <div class="product-image-container h-32 sm:h-40 bg-gray-100 overflow-hidden">
+                            <img src="${product.images[0]}" alt="${product.title}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="product-info p-3 sm:p-4">
+                            <h4 class="product-title text-sm font-medium text-gray-900 line-clamp-2 mb-2">${product.title}</h3>
+                            <div class="price-info flex items-center gap-2">
+                                <span class="current-price text-base font-bold text-gray-900">$${product.price.toFixed(2)}</span>
+                                ${product.originalPrice ? `
+                                    <span class="original-price text-xs text-gray-500 line-through">$${product.originalPrice.toFixed(2)}</span>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+        }
+        
+        // ========== NAVBAR FUNCTIONS ==========
+        // Initialize navbar scroll effect
+        function initializeNavbarScroll() {
+            let lastScrollTop = 0;
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    // Scrolling down
+                    navbar.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up
+                    navbar.style.transform = 'translateY(0)';
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+        }
+        
+        // Go back to previous page
+        function goBack() {
+            if (document.referrer.includes(window.location.hostname)) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // ========== UTILITY FUNCTIONS ==========
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.custom-notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `custom-notification fixed top-20 right-4 sm:right-6 z-1000 px-4 py-3 sm:px-6 sm:py-4 rounded-lg shadow-lg animate-slideInRight ${type === 'success' ? 'bg-green-500' : type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'} text-white`;
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i>
+                    <span class="text-sm sm:text-base">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                notification.style.transition = 'all 0.3s ease';
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Show error message
+        function showError(message) {
+            const container = document.getElementById('productDetailContainer');
+            container.innerHTML = `
+                <div class="text-center py-12 sm:py-20 animate-fadeIn">
+                    <i class="fas fa-exclamation-circle text-red-500 text-4xl sm:text-5xl mb-4 sm:mb-6"></i>
+                    <p class="text-gray-700 text-base sm:text-lg mb-2">${message}</p>
+                    <p class="text-gray-500 text-sm sm:text-base mb-6 sm:mb-8">សូមព្យាយាមម្តងទៀត</p>
+                    <button onclick="loadProductDetail()" class="bg-black text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors">
+                        <i class="fas fa-redo mr-2"></i>សាកល្បងម្តងទៀត
+                    </button>
+                </div>
+            `;
+        }
+        
+        // ========== EVENT LISTENERS ==========
+        // Close overlays when clicking outside
+        document.addEventListener('click', (e) => {
+            // Close search overlay if clicking outside
+            if (fullscreenSearch.classList.contains('active') && 
+                !fullscreenSearch.contains(e.target) && 
+                !searchIconBtn.contains(e.target)) {
+                closeSearchOverlay();
+            }
+        });
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load all products data
+            fetchSampleProducts().then(products => {
+                allProductsData = products;
+                // Load popular products if search is opened
+                if (fullscreenSearch.classList.contains('active')) {
+                    loadPopularProducts();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

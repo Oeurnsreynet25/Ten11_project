@@ -1,0 +1,390 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Cropped Fitted T-Shirts",
+      "slug": "cropped-fitted-t-shirts",
+      "category": "T-Shirts",
+      "price": 8.47,
+      "originalPrice": 10.59,
+      "discount": 20,
+      "colors": ["Black", "White", "Green"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "sku": "22225081726",
+      "description": "Cropped tops featuring short sleeves with front rhine stone detail and round neck. Perfect for casual outings or layered looks. Made from 100% soft cotton for maximum comfort.",
+      "modelInfo": "Model is 161 cm tall / 43 kg weight and is wearing size XS.",
+      "images": [
+        "https://zandokh.com/image/catalog/products/2025-11/22225081726/VSAL0519-Edit.jpg",
+        "https://zandokh.com/image/catalog/products/2025-11/22225081726/VSAL0517-Edit.jpg",
+        "https://zandokh.com/image/catalog/products/2025-11/22225081726/VSAL0522-Edit.jpg"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081726/VSAL0519-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081726/VSAL0517-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081726/VSAL0522-Edit-cr-450x672.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.5,
+      "reviews": 128,
+      "tags": ["cropped", "fitted", "casual", "summer"],
+      "features": ["100% Cotton", "Machine Washable", "Short Sleeves", "Round Neck", "Front Rhine Stone Detail"],
+      "material": "100% Soft Cotton",
+      "care": "Machine wash cold, tumble dry low"
+    },
+    {
+      "id": 2,
+      "title": "Laced Mini Dress",
+      "slug": "laced-mini-dress",
+      "category": "Dresses",
+      "price": 18.35,
+      "originalPrice": 21.59,
+      "discount": 15,
+      "colors": ["Red", "Black", "Green"],
+      "sizes": ["XS", "S", "M", "L"],
+      "sku": "22225081831",
+      "description": "Elegant laced mini dress perfect for evening occasions. Features delicate lace details and a flattering silhouette.",
+      "modelInfo": "Model is 168 cm tall / 55 kg weight and is wearing size S.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081831/VSAL0619-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/catalog/products/2025-11/22225081831/VSAL0615-Edit.jpg",
+        "https://zandokh.com/image/catalog/products/2025-11/22225081831/VSAL0622-Edit.jpg"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081831/VSAL0619-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081831/VSAL0615-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-11/22225081831/VSAL0622-Edit-cr-450x672.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.7,
+      "reviews": 89,
+      "tags": ["dress", "laced", "evening", "party"],
+      "features": ["Lace Details", "Mini Length", "Elegant Design", "Comfortable Fit"],
+      "material": "Polyester Blend",
+      "care": "Hand wash recommended"
+    },
+    {
+      "id": 3,
+      "title": "Unisex Fitted Graphic T-Shirt",
+      "slug": "unisex-fitted-graphic-t-shirt",
+      "category": "T-Shirts",
+      "price": 11.96,
+      "originalPrice": 14.95,
+      "discount": 20,
+      "colors": ["Grey", "White", "Black"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "sku": "21225081471",
+      "description": "Modern graphic t-shirt with unique design elements. Perfect for casual everyday wear.",
+      "modelInfo": "Model is 175 cm tall / 70 kg weight and is wearing size M.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081471/VSAL0791-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/21225081471/VSAL0789-Edit.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/21225081471/VSAL0795-Edit.jpg"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081471/VSAL0791-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081471/VSAL0789-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081471/VSAL0795-Edit-cr-450x672.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.3,
+      "reviews": 156,
+      "tags": ["unisex", "graphic", "casual", "streetwear"],
+      "features": ["Graphic Print", "Unisex Fit", "Cotton Blend", "Short Sleeves"],
+      "material": "100% Cotton",
+      "care": "Machine wash cold, tumble dry low"
+    },
+    {
+      "id": 4,
+      "title": "Loose Fitted Shirt",
+      "slug": "loose-fitted-shirt",
+      "category": "Shirts",
+      "price": 18.66,
+      "originalPrice": 21.95,
+      "discount": 15,
+      "colors": ["Blue", "White", "Black"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "sku": "21225081468",
+      "description": "Comfortable loose fitted shirt perfect for casual occasions. Features a relaxed fit and classic design.",
+      "modelInfo": "Model is 178 cm tall / 72 kg weight and is wearing size L.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0307-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/21225081468/VSAL0303-Edit.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/21225081468/VSAL0309-Edit.jpg"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0307-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0303-Edit-cr-450x672.jpg",
+        "https://zandokh.com/image/cache/catalog/products/2025-12/21225081468/VSAL0309-Edit-cr-450x672.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.6,
+      "reviews": 92,
+      "tags": ["shirt", "loose", "casual", "comfort"],
+      "features": ["Loose Fit", "Button Front", "Long Sleeves", "Casual Style"],
+      "material": "Cotton Blend",
+      "care": "Machine wash warm"
+    },
+    {
+      "id": 5,
+      "title": "Regular T-Shirts With Printed",
+      "slug": "regular-t-shirts-with-printed",
+      "category": "T-Shirts",
+      "price": 6.78,
+      "originalPrice": 16.95,
+      "discount": 60,
+      "colors": ["Black", "White", "Green"],
+      "sizes": ["S", "M", "L", "XL"],
+      "sku": "21225031233",
+      "description": "Regular fit t-shirts with stylish printed designs. Great for everyday casual wear.",
+      "modelInfo": "Model is 172 cm tall / 65 kg weight and is wearing size M.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/products/2025-06/21225031233/ZANDO230620259096-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-06/21225031233/ZANDO230620259096-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+      ],
+      "inStock": true,
+      "rating": 4.2,
+      "reviews": 203,
+      "tags": ["printed", "regular", "casual"],
+      "features": ["Printed Design", "Regular Fit", "100% Cotton", "Short Sleeves"],
+      "material": "100% Cotton",
+      "care": "Machine wash cold"
+    },
+    {
+      "id": 6,
+      "title": "Straight Leg Trousers",
+      "slug": "straight-leg-trousers",
+      "category": "Pants",
+      "price": 8.64,
+      "originalPrice": 21.59,
+      "discount": 60,
+      "colors": ["Red", "Black", "Green"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "sku": "21225051309",
+      "description": "Classic straight leg trousers with comfortable fit and modern style.",
+      "modelInfo": "Model is 180 cm tall / 75 kg weight and is wearing size L.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/products/2025-07/21225051309/ZD__9978-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-07/21225051309/ZD__9978-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+      ],
+      "inStock": true,
+      "rating": 4.4,
+      "reviews": 156,
+      "tags": ["trousers", "straight", "pants"],
+      "features": ["Straight Leg", "Comfortable Fit", "Modern Style", "Elastic Waist"],
+      "material": "Cotton Blend",
+      "care": "Machine wash warm"
+    },
+    {
+      "id": 7,
+      "title": "Midi Skirt",
+      "slug": "midi-skirt",
+      "category": "Skirts",
+      "price": 9.47,
+      "originalPrice": 18.95,
+      "discount": 50,
+      "colors": ["Grey", "Black", "White"],
+      "sizes": ["XS", "S", "M", "L"],
+      "sku": "22225061570",
+      "description": "Elegant midi skirt perfect for both casual and formal occasions.",
+      "modelInfo": "Model is 165 cm tall / 50 kg weight and is wearing size S.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/products/2025-08/22225061570/ZANDO14.08.20256847-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/products/2025-08/22225061570/ZANDO14.08.20256847-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+      ],
+      "inStock": true,
+      "rating": 4.5,
+      "reviews": 89,
+      "tags": ["skirt", "midi", "elegant"],
+      "features": ["Midi Length", "Flattering Fit", "Comfortable Material", "Versatile Style"],
+      "material": "Polyester Blend",
+      "care": "Hand wash recommended"
+    },
+    {
+      "id": 8,
+      "title": "Relaxed Bow Shirt",
+      "slug": "relaxed-bow-shirt",
+      "category": "Shirts",
+      "price": 9.29,
+      "originalPrice": 18.59,
+      "discount": 50,
+      "colors": ["Blue", "White", "Black"],
+      "sizes": ["XS", "S", "M", "L"],
+      "sku": "22225061571",
+      "description": "Relaxed fit shirt with stylish bow detail. Perfect for a feminine and elegant look.",
+      "modelInfo": "Model is 170 cm tall / 58 kg weight and is wearing size M.",
+      "images": [
+        "https://zandokh.com/image/cache/catalog/ZD__9470-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+      ],
+      "thumbnails": [
+        "https://zandokh.com/image/cache/catalog/ZD__9470-cr-450x672.jpg",
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+      ],
+      "inStock": true,
+      "rating": 4.6,
+      "reviews": 112,
+      "tags": ["shirt", "bow", "feminine", "relaxed"],
+      "features": ["Bow Detail", "Relaxed Fit", "Feminine Design", "Comfortable Material"],
+      "material": "Cotton Blend",
+      "care": "Machine wash cold"
+    },
+    {
+      "id" : 9,
+      "title" : "Baggy Wide Leg Jean",
+      "slug" : "baggy-wide-leg-jean",
+      "category" : "Jeans",
+      "price" : 17.81,
+      "originalPrice" : 20.95,
+      "discount" : 50,
+      "colors" : ["Blue", "Black", "Grey"],
+      "sizes" : ["XS", "S", "M", "L"],
+      "sku" : "22225061572",
+      "description" : "Baggy wide leg jeans with a relaxed fit and comfortable stretch.",
+      "modelInfo" : "Model is 175 cm tall / 68 kg weight and is wearing size M.",
+      "images" : [
+        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0140.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0145.jpg"
+      ],
+      "thumbnails" : [
+        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0140.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/21225091406/ZD__0145.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.3,
+      "reviews": 94,
+      "tags": ["jeans", "baggy", "wide leg"],
+      "features": ["Baggy Fit", "Wide Leg Design", "Comfortable Stretch", "Versatile Style"],
+      "material": ["Cotton Blend"],
+      "care": ["Machine wash cold"]
+    },
+    {
+      "id" : 10,
+      "title" : "Regular Fitted T-Shirt",
+      "slug" : "regular-fitted-t-shirt",
+      "category" : "T-Shirts",
+      "price" : 7.17,
+      "originalPrice" : 14.35,
+      "discount" : 50,
+      "colors" : ["White", "Black", "Grey"],
+      "sizes" : ["S", "M", "L", "XL"],
+      "sku" : "22225061573",
+      "description" : "Classic regular fitted t-shirt made from soft and breathable fabric.",
+      "modelInfo" : "Model is 180 cm tall / 75 kg weight and is wearing size L.",
+      "images" : [
+        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1405.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1403.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1444.jpg"
+      ],
+      "thumbnails" : [
+        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1405.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1403.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/22225061557/ZD__1444.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.4,
+      "reviews": 178,
+      "tags": ["t-shirt", "regular", "classic"],
+      "features": ["Regular Fit", "Soft Fabric", "Breathable Material", "Classic Design"],
+      "material": ["100% Cotton"],
+      "care": ["Machine wash cold"]
+
+    },
+    {
+      "id" : 11,
+      "title" : "Wide Leg Denim Jean",
+      "slug" : "wide-leg-denim-jean",
+      "category" : "Jeans",
+      "price" : 20.59,
+      "originalPrice" : 35.99,
+      "discount" : 43,
+      "colors" : ["Blue", "Black", "Grey"],
+      "sizes" : ["XS", "S", "M", "L"],
+      "sku" : "22225061574",
+      "description" : "Wide leg denim jeans with a relaxed fit and comfortable stretch.",
+      "modelInfo" : "Model is 175 cm tall / 68 kg weight and is wearing size M.",
+      "images" : [
+        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5901.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5903.jpg"
+      ],
+      "thumbnails" : [
+        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5901.jpg",
+        "https://zandokh.com/image/catalog/products/2025-12/22225081747/ZD__5903.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.7,
+      "reviews": 89,
+      "tags": ["jeans", "wide leg", "denim"],
+      "features": ["Wide Leg Design", "Comfortable Stretch", "Versatile Style"],
+      "material": ["Denim"],
+      "care": ["Machine wash cold"]
+    },
+    {
+      "id" : 12,
+      "title" : "Beggy Denim Jeans",
+      "slug" : "beggy-denim-jeans",
+      "category" : "Jeans",
+      "price" : 19.79,
+      "originalPrice" : 32.99,
+      "discount" : 40,
+      "colors" : ["Blue", "Black", "Grey"],
+      "sizes" : ["XS", "S", "M", "L"],
+      "sku" : "22225061575",
+      "description" : "Beggy denim jeans with a relaxed fit and comfortable stretch.",
+      "modelInfo" : "Model is 175 cm tall / 68 kg weight and is wearing size M.",
+      "images" : [
+        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8969.jpg",
+        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8962.jpg"
+      ],
+      "thumbnails" : [
+        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8969.jpg",
+        "https://zandokh.com/image/catalog/products/2025-11/21225081467/ZD__8962.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.6,
+      "reviews": 78,
+      "tags": ["jeans", "beggy", "denim"],
+      "features": ["Beggy Fit", "Comfortable Stretch", "Versatile Style"],
+      "material": ["Denim"],
+      "care": ["Machine wash cold"]
+    },
+    {
+      "id" : 13,
+      "title" : "Regular Stripe T-Shirt",
+      "slug" : "regular-stripe-t-shirt",
+      "category" : "T-Shirts",
+      "price" : 5.00,
+      "originalPrice" : 10.00,
+      "discount" : 50,
+      "colors" : ["ខៀវ", "ស", "ខ្មៅ"],
+      "sizes" : ["S", "M", "L", "XL"],
+      "sku" : "22225061576",
+      "description" : "អាវយឺតបុរសដែលមានការច្នៃប្រឌិតខ្ពស់ សម្រាប់ពាក់ប្រចាំថ្ងៃ។",
+      "modelInfo" : "ម៉ូដែលមានកម្ពស់ ១៨០ សង់ទីម៉ែត្រ / ទម្ងន់ ៧៥ គីឡូក្រាម ហើយពាក់ទំហំ L។",
+      "images" : [
+        "https://zandokh.com/image/catalog/products/2025-12/21225081480/ZD__0219.jpg"
+      ],
+      "thumbnails" : [
+        "https://zandokh.com/image/catalog/products/2025-12/21225081480/ZD__0219.jpg"
+      ],
+      "inStock": true,
+      "rating": 4.3,
+      "reviews": 45,
+      "tags": ["t-shirt", "regular", "classic"],
+      "features": ["Regular Fit", "Soft Fabric", "Breathable Material", "Classic Design"],
+      "material": ["100% Cotton"],
+      "care": ["Machine wash cold"]
+    }
+  ]
+}
